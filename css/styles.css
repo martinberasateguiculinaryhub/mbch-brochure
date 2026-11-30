@@ -1,0 +1,2424 @@
+/* =========================================================
+   MARTÍN BERASATEGUI CULINARY HUB
+   Interactive brochure · Brandbook 2026
+   Main stylesheet
+
+   Estructura (el orden de las secciones sigue el de la página):
+   01 Reset & base · 02 Shared components · 03 Header & navigation
+   04–10 Secciones 01–07 de la página · 11 Footer
+   12 Dialogs · 13 Program dialog · 14 Animations · 15 Responsive
+
+   Los valores de color, tipografía y radios salen de tokens.css.
+   ========================================================= */
+
+
+/* =========================================================
+   01. RESET & BASE
+   Reset, elementos base y estados globales.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+button,
+input {
+  font-family: var(--font-primary);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--color-brand-primary);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================================
+   02. SHARED COMPONENTS
+   Piezas reutilizadas por varias secciones: titulares, eyebrow,
+   numeración, cabecera de sección, botones, enlaces y barra CTA.
+   ========================================================= */
+
+#app {
+  width: 100%;
+  overflow: clip;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-4);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  color: var(--color-brand-primary);
+  font-style: normal;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.category-number {
+  position: relative;
+  z-index: 1;
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+}
+
+/* Desplazamiento de anclas. El valor negativo es el original (ver informe: pendiente de revisión). */
+
+section[id] {
+  scroll-margin-top: -100px;
+}
+
+/* Utilidad de accesibilidad: sin uso actual en HTML/JS; se conserva como utilidad genérica. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Cabecera de sección (.section-heading) --- */
+
+.section-heading {
+  max-width: 100%;
+}
+
+.section-heading .eyebrow {
+  color: var(--color-brand-primary);
+}
+
+.section-heading h2 {
+  margin-bottom: 24px;
+  font-size: 4rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.02;
+}
+
+.section-heading>p:last-child {
+  margin-bottom: 0;
+  color: var(--color-text-dark-secondary);
+  line-height: 1.8;
+  font-size: var(--font-size-xl);
+}
+
+.section-heading h2 em {
+  color: var(--color-brand-primary);
+  display: block;
+}
+
+/* --- Botones --- */
+
+.button,
+.button-secondary {
+  gap: 28px;
+  min-height: 54px;
+  padding: 24px 40px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin-top: 16px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button span {
+  font-size: 1.2rem;
+  transition: transform var(--transition-base);
+}
+
+.button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.button-primary {
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+}
+
+.button-secondary {
+  color: var(--color-brand-primary);
+  background: var(--color-white);
+}
+
+.button-primary:hover {
+  background: var(--color-brand-primary-hover);
+  transform: translateY(-2px);
+}
+
+/* --- Enlace de texto --- */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-brand-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-link span {
+  color: var(--color-brand-primary);
+  transition: transform var(--transition-base);
+}
+
+.text-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* --- Barra CTA (la usan Institución y Carreras profesionales) --- */
+
+.professional-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: auto 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.professional-cta p {
+  max-width: 560px;
+  margin: 0;
+  color: #B7B5B0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.professional-cta .button {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   03. HEADER & NAVIGATION
+   ========================================================= */
+
+.site-header {
+  position: sticky;
+  z-index: var(--z-header);
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+  min-height: var(--header-height);
+  padding: 14px var(--page-gutter);
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 70px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 8px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xl);
+  transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-brand-primary);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-white);
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-white);
+  transition: transform var(--transition-base), width var(--transition-base);
+}
+
+.menu-button[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   04. SECTION 01 · HERO
+   ========================================================= */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(620px, calc(100svh - var(--header-height)));
+  height: auto;
+  padding: 100px 64px 96px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-bg-dark);
+}
+
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: url("../assets/images/hero-culinary.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: scale(1.015);
+  animation: hero-reveal 1.2s ease both;
+}
+
+.hero-content {
+  width: min(100%, 900px);
+  animation: content-reveal 0.8s 0.1s ease both;
+}
+
+.hero-content .eyebrow {
+  margin-bottom: 36px;
+}
+
+.hero h1 {
+  margin-bottom: 28px;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+}
+
+.hero h1 em {
+  display: block;
+}
+
+.hero-description {
+  margin-bottom: 34px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xl);
+  line-height: 1.8;
+}
+
+/* --- Indicadores de excelencia --- */
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0 1.25rem;
+  padding: 1.25rem 0;
+}
+
+.hero-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.hero-highlight+.hero-highlight {
+  padding-left: 1.5rem;
+}
+
+.hero-highlight-value {
+  color: var(--color-white);
+  font-size: 2.6rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+}
+
+.hero-highlight-label {
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   05. SECTION 02 · INSTITUCIÓN
+   ========================================================= */
+
+.institution-section {
+  min-height: 100vh;
+  position: relative;
+  padding: 140px 64px 96px;
+  background: var(--color-bg-deep);
+  color: var(--color-white);
+}
+
+.institution-section .section-heading {
+  max-width: none;
+  margin-bottom: 24px;
+}
+
+.institution-section .section-heading .eyebrow {
+  margin-bottom: 24px;
+  color: var(--color-brand-primary);
+}
+
+.institution-section .section-heading h2 {
+  max-width: none;
+  margin-bottom: 24px;
+  font-size: var(--font-size-4xl);
+  line-height: 1.05;
+}
+
+.institution-section .section-heading>p:last-child {
+  color: #b5b5b5;
+  font-size: var(--font-size-xl);
+  line-height: 1.8;
+}
+
+/* --- Tarjetas --- */
+
+.institution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.institution-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 0 28px;
+  border: 1px solid #303030;
+  background: #101010;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.institution-card:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.institution-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  margin-bottom: 22px;
+  overflow: hidden;
+  background: var(--color-bg-card);
+}
+
+.institution-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.institution-card:hover .institution-card-image img {
+  transform: scale(1.04);
+}
+
+.institution-card>.category-number,
+.institution-card>h3,
+.institution-card>p,
+.institution-card>.text-link {
+  margin-top: auto;
+  margin-right: 26px;
+  margin-left: 26px;
+}
+
+.institution-card .category-number {
+  margin-bottom: 18px;
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.institution-card h3 {
+  margin-bottom: 16px;
+  font-size: var(--font-size-2xl);
+  line-height: 1.2;
+}
+
+.institution-card>p {
+  margin-bottom: 28px;
+  color: #b5b5b5;
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+}
+
+/* --- Barra CTA de cierre --- */
+
+.institution-section .professional-cta {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   06. SECTION 03 · CULTURA FORMATIVA
+   ========================================================= */
+
+.culture-section {
+  min-height: 90svh;
+  padding: 140px 64px 96px;
+  background: var(--color-bg-light);
+  color: var(--color-text-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.culture-inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.culture-section .section-heading {
+  margin-bottom: 32px;
+}
+
+/* --- Valores formativos --- */
+
+.formation-values {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 16px;
+}
+
+.formation-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: var(--color-bg-dark);
+  color: var(--color-white);
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.formation-value-image {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-ink);
+  margin: 0 0 24px;
+}
+
+.formation-value-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.formation-value:hover .formation-value-image img {
+  transform: scale(1.04);
+}
+
+.formation-value .category-number {
+  margin-bottom: 16px;
+  color: var(--color-brand-primary);
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.formation-value h3 {
+  margin: 0 0 12px;
+  font-size: var(--font-size-xl);
+  line-height: 1.4;
+  color: var(--color-white);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.formation-value p {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 0;
+}
+
+.formation-value .category-number,
+.formation-value h3,
+.formation-value p {
+  margin-left: 28px;
+  margin-right: 28px;
+}
+
+/* --- Selectores de categoría (tarjetas) --- */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 64px;
+}
+
+.culture-section .category-grid {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: var(--color-cream);
+  color: var(--color-text-dark);
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.category-card:nth-child(2) {
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+}
+
+.category-card:nth-child(3) {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+.category-card:nth-child(1):hover {
+  background: #c9c3b5;
+}
+
+.category-card:nth-child(2):hover {
+  background: var(--color-brand-primary-hover);
+}
+
+.category-card:nth-child(3):hover {
+  background: var(--color-bg-card);
+}
+
+.category-title {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+}
+
+.category-arrow {
+  position: absolute;
+  right: 28px;
+  bottom: 25px;
+  display: flex;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.category-card:hover .category-arrow {
+  transform: rotate(45deg);
+}
+
+
+/* =========================================================
+   07. SECTION 04 · CATÁLOGO ACADÉMICO
+   ========================================================= */
+
+.catalog-section {
+  padding: 140px 64px 96px;
+  background: var(--color-bg-light);
+  color: var(--color-text-dark);
+  min-height: 100svh;
+}
+
+.program-browser {
+  scroll-margin-top: calc(var(--header-height) + 30px);
+}
+
+.catalog-section .program-browser {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.browser-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.catalog-section .browser-heading {
+  margin-bottom: 36px;
+}
+
+.browser-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.browser-heading h3 {
+  margin: 0;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-extrabold);
+}
+
+/* --- Buscador --- */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 900px);
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.search-box:focus-within {
+  border-color: var(--color-brand-primary);
+}
+
+.search-box>span {
+  color: var(--color-brand-primary);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-dark);
+  font-size: var(--font-size-sm);
+}
+
+.search-box input::placeholder {
+  color: #77736e;
+}
+
+.search-box input:focus-visible {
+  outline: none;
+}
+
+/* --- Filtros --- */
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-button {
+  min-height: 40px;
+  padding: 9px 17px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-dark);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.filter-button:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.filter-button.active {
+  border-color: var(--color-black);
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* --- Rejilla de programas --- */
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* --- Tarjetas de programa --- */
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.program-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+.program-card:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.program-card-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+
+.program-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.program-card:hover .program-card-image img {
+  transform: scale(1.045);
+}
+
+.program-card-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.program-card-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 6px 10px;
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.program-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+
+.program-card-area {
+  margin-bottom: 12px;
+  color: var(--color-brand-primary);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.program-card-title {
+  margin-bottom: 12px;
+  margin-top: 12px;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.program-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.program-card-modality {
+  color: var(--color-text-dark-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.program-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.program-card-link span {
+  transition: transform var(--transition-base);
+}
+
+.program-card:hover .program-card-link span {
+  transform: translate(3px, -3px);
+}
+
+.program-card-button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.program-card-button:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -4px;
+}
+
+.program-card-button .program-card-image {
+  width: 100%;
+}
+
+.program-card-button .program-card-body {
+  width: 100%;
+}
+
+.empty-state {
+  padding: 36px 0;
+  color: var(--color-text-dark-secondary);
+  font-size: var(--font-size-sm);
+}
+
+
+/* =========================================================
+   08. SECTION 05 · CARRERAS PROFESIONALES
+   ========================================================= */
+
+.professional-section {
+  position: relative;
+  padding: 140px 64px 96px;
+  background: var(--color-bg-dark);
+  color: var(--color-paper);
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.professional-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(17, 17, 17, 0.72), rgba(17, 17, 17, 0.88)),
+    url("../assets/images/carreras-profesionales.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.professional-section .section-heading {
+  margin: 0 auto 64px;
+  text-align: center;
+  width: 70%;
+}
+
+.professional-section .section-heading>p {
+  margin: 0 auto;
+  font-size: var(--font-size-xl);
+  line-height: 1.8;
+  color: var(--color-white);
+}
+
+.professional-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.professional-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  padding: 32px 26px;
+  background: #1B1B1B;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.professional-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 48px;
+  height: 3px;
+  background: var(--color-brand-primary);
+  transition: width 220ms ease;
+}
+
+.professional-card:hover {
+  background: #222222;
+  border-color: rgba(196, 5, 42, 0.45);
+  transform: translateY(-4px);
+}
+
+.professional-card:hover::before {
+  width: calc(100% + 2px);
+}
+
+.professional-card .category-number {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+}
+
+.professional-card h3 {
+  margin: 0 0 16px;
+  color: var(--color-paper);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.25;
+}
+
+.professional-card p {
+  margin: 0;
+  color: #AAA8A3;
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+  padding: 0 0 32px 0;
+}
+
+.professional-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.professional-card[data-dialog-target] {
+  cursor: pointer;
+}
+
+.professional-card[data-dialog-target]:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   09. SECTION 06 · EXPERIENCIA Y COMUNIDAD
+   ========================================================= */
+
+.experience-section {
+  padding: 140px 64px 96px;
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 90px;
+}
+
+.experience-left {
+  min-width: 0;
+}
+
+.experience-heading {
+  margin-bottom: 16px;
+}
+
+.experience-intro {
+  font-size: var(--font-size-xl);
+  margin-top: 16px;
+}
+
+.experience-section .eyebrow {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.experience-section h2 {
+  margin: 0;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 0.98;
+  overflow-wrap: break-word;
+}
+
+.experience-section h2 em {
+  display: block;
+  color: var(--color-black);
+  font-style: normal;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.experience-card {
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.experience-card .category-number {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+}
+
+.experience-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.experience-card p {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.experience-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.experience-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+}
+
+.experience-video iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.experience-content>p {
+  max-width: none;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  width: 100%;
+}
+
+.experience-section .text-link {
+  border-bottom-color: var(--color-white);
+}
+
+.experience-section .text-link span {
+  color: var(--color-white);
+}
+
+/* --- CTA rectangular blanco con texto rojo --- */
+
+.experience-content>.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: 1px solid var(--color-white);
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.experience-content>.text-link span {
+  color: var(--color-brand-primary);
+  transition: transform 0.25s ease;
+}
+
+.experience-content>.text-link:hover {
+  border-color: var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.experience-content>.text-link:hover span {
+  color: var(--color-white);
+  transform: translate(3px, -3px);
+}
+
+.experience-buttons-container {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+
+/* =========================================================
+   10. SECTION 07 · ADMISIÓN
+   ========================================================= */
+
+.admissions-section {
+  padding: 140px 64px 96px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.admissions-header {
+  margin: 0 auto 24px;
+}
+
+.admissions-header .eyebrow {
+  color: var(--color-brand-primary);
+}
+
+.admissions-header h2 {
+  margin: 0 0 24px;
+  font-size: 4.5rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+}
+
+.admissions-header h2 em {
+  color: var(--color-brand-primary);
+  font-style: normal;
+}
+
+.admissions-header>p:last-child {
+  max-width: 100%;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--font-size-xl);
+  line-height: 1.7;
+}
+
+.admissions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.admissions-column {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--color-border-ui);
+  background: var(--color-bg-elevated);
+}
+
+.admissions-column-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border-ui);
+}
+
+.admissions-column-header h3 {
+  margin: 0 0 16px;
+  color: var(--color-white);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.2;
+}
+
+.admissions-column-header>p:last-child {
+  margin: 0;
+  color: #AFAFAF;
+  font-size: var(--font-size-lg);
+  line-height: 1.65;
+}
+
+/* --- Proceso de admisión (renderizado desde js/admissions.js) --- */
+
+.admissions-steps {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+
+.admissions-step {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 16px 0;
+  border-bottom: 1px solid #303030;
+}
+
+.admissions-step:last-child {
+  border-bottom: 0;
+}
+
+.admissions-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  gap: 16px;
+  border: 1px solid #555555;
+  border-radius: 50%;
+  color: var(--color-white);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.admissions-step h4 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+}
+
+/* --- Contenido dinámico --- */
+
+.admissions-dynamic-content {
+  min-height: 250px;
+  padding-top: 28px;
+}
+
+#admissions-access-content,
+#admissions-documents-content {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+#admissions-access-content ul,
+#admissions-documents-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+
+.footer-logo {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 115px;
+  padding: 28px var(--page-gutter);
+  background: var(--color-black);
+  color: var(--color-text-secondary);
+}
+
+.footer-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.footer-name {
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.footer-tagline {
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+}
+
+
+/* =========================================================
+   12. DIALOGS
+   Todos los popups usan <dialog>. Bloque compartido + popups por tipo.
+   ========================================================= */
+
+/* --- Bloqueo de scroll y contención del desplazamiento --- */
+
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+dialog[open] {
+  overscroll-behavior: contain;
+}
+
+dialog[open]>* {
+  overscroll-behavior: contain;
+}
+
+/* --- Popups institucionales (Escuela, Respaldo, Titulaciones, Carreras) --- */
+
+.institution-dialog {
+  width: 1200px;
+  max-height: 85vh;
+  font-size: var(--font-size-xl);
+  padding: 0;
+  border: 1px solid var(--color-border-ui);
+  background: var(--color-white);
+  color: var(--color-black);
+  overflow: auto;
+}
+
+.institution-dialog[open] {
+  display: block;
+}
+
+.institution-dialog::backdrop {
+  background: rgb(0 0 0 / 82%);
+  backdrop-filter: blur(5px);
+}
+
+.institution-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 32px;
+  background: var(--color-white);
+  border-bottom: 1px solid #292929;
+}
+
+.institution-dialog-header .eyebrow {
+  margin: 0;
+  color: var(--color-brand-primary);
+  font-size: 0.72rem;
+}
+
+.institution-dialog-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  margin: 12px 12px -54px 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: var(--color-bg-dark);
+  color: var(--color-white);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.institution-dialog-close:hover {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.institution-dialog-content {
+  padding: 64px;
+}
+
+.institution-dialog-content h2 {
+  max-width: 900px;
+  margin-bottom: 22px;
+  font-size: var(--font-size-3xl);
+  line-height: 1.08;
+}
+
+.institution-dialog-content h2 em {
+  color: var(--color-brand-primary);
+  font-style: normal;
+}
+
+.institution-dialog-intro {
+  max-width: 100%;
+  margin-bottom: 56px;
+  color: #454545;
+  line-height: 1.8;
+}
+
+/* --- Cronología --- */
+
+.institution-timeline {
+  position: relative;
+  margin-bottom: 64px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 80px 18px minmax(0, 1fr);
+  column-gap: 22px;
+  position: relative;
+  padding-bottom: 46px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item:not(:last-child)::after {
+  position: absolute;
+  top: 15px;
+  bottom: -1px;
+  left: 108px;
+  width: 1px;
+  background: #444;
+  content: "";
+}
+
+.timeline-year {
+  padding-top: 1px;
+  color: var(--color-brand-primary);
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--color-brand-primary);
+}
+
+.timeline-content h3 {
+  margin-bottom: 14px;
+  font-size: var(--font-size-2xl);
+  line-height: 1.3;
+}
+
+.timeline-content p {
+  color: #454545;
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+}
+
+.timeline-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 28px;
+  padding: 24px 16px;
+}
+
+.timeline-brand img {
+  display: block;
+  max-width: 100%;
+  max-height: 76px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* --- Popup · Historia institucional --- */
+
+.institution-history-intro {
+  margin-bottom: 48px;
+}
+
+.institution-history .institution-timeline {
+  margin-bottom: 0;
+}
+
+.institution-history h2 {
+  font-size: var(--font-size-3xl);
+}
+
+.institution-history .timeline-content p+p {
+  margin-top: 14px;
+}
+
+.institution-origin-logo-pfu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  margin: 28px 0 64px 0px;
+}
+
+.institution-origin-logo-ub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 128px;
+  margin: 28px 0 64px 0px;
+}
+
+/* --- Popup · Titulaciones --- */
+
+.degrees-dialog .institution-dialog-header .degrees-category-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: auto;
+  max-width: min(420px, calc(100% - 60px));
+  margin: 0;
+  padding: 0 24px 0 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23C4052A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 11px;
+  color: var(--color-brand-primary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.degrees-dialog .institution-dialog-header .degrees-category-select:hover {
+  opacity: 0.7;
+}
+
+.degrees-dialog .institution-dialog-header .degrees-category-select:focus-visible {
+  outline: 1px solid var(--color-brand-primary);
+  outline-offset: 5px;
+}
+
+.degrees-dialog .institution-dialog-header .degrees-category-select option {
+  background: var(--color-white);
+  color: var(--color-bg-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: none;
+}
+
+.degrees-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.degrees-intro {
+  max-width: 100%;
+}
+
+.degrees-intro h2 {
+  font-size: var(--font-size-3xl);
+  margin: 12px 0 24px;
+}
+
+.degrees-intro>p:not(.eyebrow) {
+  max-width: 100%;
+  color: var(--color-black);
+  line-height: 1.75;
+}
+
+.degrees-preview-heading {
+  margin-bottom: 28px;
+}
+
+.degrees-preview-heading h3 {
+  margin: 10px 0 12px;
+}
+
+.degrees-preview-heading>p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.6;
+}
+
+.degree-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.degree-preview-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101010;
+}
+
+.degree-preview-image {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 32px;
+  background: #1a1a1a;
+}
+
+.degree-preview-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px 28px 28px 28px;
+}
+
+.degree-preview-info h4 {
+  margin: 12px 0;
+  color: var(--color-white);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.degree-preview-info>p:not(.eyebrow) {
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.degree-preview-info .text-link {
+  margin-top: auto;
+  color: var(--color-white);
+}
+
+.degree-document-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+/* --- Lightbox de diplomas --- */
+
+.diploma-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.88);
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.diploma-lightbox.active {
+  display: flex;
+}
+
+.diploma-lightbox img {
+  max-width: 90%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.diploma-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 42px;
+  cursor: pointer;
+}
+
+/* --- Popups · Carreras profesionales --- */
+
+.career-dialog-close {
+  cursor: pointer;
+}
+
+.career-dialog-image {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+  background: #1a1a1a;
+}
+
+.career-dialog-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 35%, rgba(0, 0, 0, 0.35) 100%);
+  pointer-events: none;
+}
+
+.career-dialog-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.career-dialog-block li a {
+  color: var(--color-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: var(--font-weight-bold);
+  transition: opacity 0.2s ease;
+}
+
+.career-dialog-block li a:hover {
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   13. PROGRAM DIALOG (ficha de programa)
+   Se mantiene el ámbito #program-dialog (ID) del original: la ficha solo existe
+   dentro de este diálogo y su especificidad se conserva para no alterar la cascada.
+   ========================================================= */
+
+/* --- Contenedor, fondo y botón de cierre --- */
+
+#program-dialog {
+  width: 1200px;
+  max-height: 100vh;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-ui);
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-sizing: border-box;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#program-dialog *,
+#program-dialog *::before,
+#program-dialog *::after {
+  box-sizing: border-box;
+}
+
+#program-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+#program-dialog[open] {
+  display: flex;
+}
+
+#program-dialog>#dialog-close {
+  z-index: 10;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  width: 42px;
+  height: 42px;
+  margin: 12px 12px -54px 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: var(--color-bg-dark);
+  color: var(--color-white);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+#program-dialog .dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+}
+
+/* --- Zona con scroll y CTA fijo --- */
+
+#program-detail {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#program-detail .program-detail-content {
+  height: 95vh;
+  overflow: visible;
+}
+
+#program-dialog .program-sticky-cta {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px 32px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-white);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+}
+
+#program-dialog .program-sticky-cta[hidden] {
+  display: none;
+}
+
+#program-dialog .program-sticky-cta .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 24px;
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* --- Contenido de la ficha --- */
+
+#program-dialog .program-detail-content {
+  padding: 0;
+  width: 100%;
+  background: var(--color-white);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+#program-dialog .program-detail-media {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-white);
+  line-height: 0;
+}
+
+#program-dialog .program-detail-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+  border: 0;
+}
+
+#program-dialog .program-detail-header {
+  padding: 30px 40px 24px;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+#program-dialog .program-detail-category {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--color-brand-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.program-detail-category-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--color-brand-primary);
+}
+
+.program-detail-category-separator {
+  color: #A7A197;
+}
+
+#program-dialog .program-detail-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 44px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+#program-dialog .program-detail-summary {
+  max-width: 100%;
+  margin: 16px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+#program-dialog .program-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 40px;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+#program-dialog .program-detail-meta-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px 16px;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+#program-dialog .program-detail-meta-item:first-child {
+  padding-left: 0;
+}
+
+#program-dialog .program-detail-meta-item+.program-detail-meta-item {
+  border-left: 1px solid var(--color-line);
+}
+
+#program-dialog .program-detail-meta-label {
+  color: var(--color-ink-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+#program-dialog .program-detail-meta-item strong {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#program-dialog .program-detail-section {
+  padding: 28px 40px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-white);
+  margin: 0;
+  color: var(--color-ink);
+}
+
+#program-dialog .program-detail-eyebrow {
+  margin: 0 0 10px;
+  color: var(--color-brand-primary);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+#program-dialog .program-detail-section h3 {
+  margin: 0 0 16px;
+  color: var(--color-ink);
+  font-size: 23px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+#program-dialog .program-detail-section p:not(.program-detail-eyebrow) {
+  color: var(--color-ink-soft);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+#program-dialog .program-detail-section ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#program-dialog .program-detail-section li {
+  position: relative;
+  padding-left: 20px;
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#program-dialog .program-detail-section li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--color-brand-primary);
+  border-radius: 50%;
+}
+
+#program-dialog .program-detail-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 26px 40px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.program-detail-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#program-dialog .program-detail-cta-copy p {
+  margin: 0 0 6px;
+  color: var(--color-ink);
+  font-weight: var(--font-weight-bold);
+  font-size: 16px;
+}
+
+#program-dialog .program-detail-cta-copy span {
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#program-dialog .program-detail-cta .button {
+  flex-shrink: 0;
+}
+
+/* --- Enlace PDF y barra inferior --- */
+
+.program-detail-pdf-section {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(12px);
+}
+
+.program-detail-pdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  background: var(--color-brand-primary);
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.program-detail-pdf:hover {
+  background: #990320;
+  border-color: #990320;
+  color: var(--color-white);
+}
+
+.program-detail-pdf:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   14. ANIMATIONS
+   ========================================================= */
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0.5;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE
+   Único bloque con media queries del proyecto (solo Admisión).
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .admissions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .admissions-column {
+    padding: 24px;
+  }
+
+  .admissions-column-header h3 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .admissions-section {
+    padding: 80px 24px;
+  }
+
+  .admissions-header {
+    margin-bottom: 40px;
+  }
+
+  .admissions-header h2 {
+    font-size: var(--font-size-4xl);
+  }
+
+  .admissions-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .admissions-column-header {
+    min-height: auto;
+  }
+
+  .admissions-dynamic-content {
+    min-height: 120px;
+  }
+}

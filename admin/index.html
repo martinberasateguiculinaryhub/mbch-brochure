@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestor de programas · Martín Berasategui Culinary Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="./admin.css">
+
+  <script type="module" src="./admin.js"></script>
+</head>
+
+<body>
+
+  <!-- ======================================
+       BARRA SUPERIOR
+  ======================================= -->
+  <header class="topbar">
+    <div class="topbar-title">
+      <strong>MBCH</strong>
+      <span>Gestor de programas</span>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Cargando…</span>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="../index.html#catalog" target="_blank" rel="noopener">Ver web ↗</a>
+      <button class="btn btn-ghost" id="btn-github" type="button">GitHub: sin conectar</button>
+      <button class="btn btn-ghost" id="btn-import" type="button">Importar</button>
+      <button class="btn btn-ghost" id="btn-export" type="button">Exportar JSON</button>
+      <button class="btn btn-primary" id="btn-publish" type="button">Publicar cambios</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <!-- ======================================
+       LISTA + EDITOR
+  ======================================= -->
+  <main class="layout">
+
+    <aside class="sidebar" aria-label="Programas">
+      <div class="sidebar-tools">
+        <input id="list-search" type="search" placeholder="Buscar por título o código…" aria-label="Buscar programa"
+          autocomplete="off">
+        <div class="sidebar-row">
+          <select id="list-category" aria-label="Filtrar por categoría"></select>
+          <button class="btn btn-primary btn-small" id="btn-new" type="button">+ Nuevo</button>
+        </div>
+        <p class="sidebar-count" id="list-count"></p>
+      </div>
+
+      <ul class="program-list" id="program-list"></ul>
+    </aside>
+
+    <section class="editor" aria-label="Editor de programa">
+
+      <div class="editor-empty" id="editor-empty" hidden>
+        <p>Selecciona un programa de la lista o crea uno nuevo.</p>
+      </div>
+
+      <form id="program-form" autocomplete="off" novalidate hidden>
+
+        <div class="editor-head">
+          <div>
+            <p class="eyebrow" id="editor-eyebrow"></p>
+            <h1 id="editor-title"></h1>
+          </div>
+          <div class="editor-head-actions">
+            <button class="btn btn-ghost btn-small" id="btn-duplicate" type="button">Duplicar</button>
+            <button class="btn btn-danger btn-small" id="btn-delete" type="button">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="issues" id="issues" hidden></div>
+
+        <!-- 01 IDENTIFICACIÓN -->
+        <fieldset class="card">
+          <legend>01 · Identificación</legend>
+
+          <div class="grid">
+            <label class="field">
+              <span class="label">Código del programa</span>
+              <input type="text" data-field="id" placeholder="75057_P_MFP">
+              <small class="hint">Único. Se usa para la búsqueda y para abrir la ficha.</small>
+              <small class="msg" data-msg="id"></small>
+            </label>
+
+            <label class="field">
+              <span class="label">Categoría</span>
+              <select data-field="category"></select>
+              <small class="msg" data-msg="category"></small>
+            </label>
+
+            <label class="field full">
+              <span class="label">Título</span>
+              <input type="text" data-field="title" placeholder="Dirección en Alta Pastelería">
+              <small class="msg" data-msg="title"></small>
+            </label>
+
+            <label class="field full">
+              <span class="label">Área de conocimiento</span>
+              <input type="text" data-field="area" placeholder="Pastelería y Panadería">
+              <small class="msg" data-msg="area"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 02 DATOS -->
+        <fieldset class="card">
+          <legend>02 · Datos del programa</legend>
+
+          <div class="grid grid-3">
+            <label class="field">
+              <span class="label">Fecha de inicio</span>
+              <input type="text" data-field="fecha" placeholder="Abril 2027">
+              <small class="msg" data-msg="fecha"></small>
+            </label>
+
+            <label class="field">
+              <span class="label">Duración</span>
+              <input type="text" data-field="duration" placeholder="10 meses · 60 ECTS">
+              <small class="msg" data-msg="duration"></small>
+            </label>
+
+            <label class="field">
+              <span class="label">Modalidad</span>
+              <input type="text" data-field="modality" data-kind="csv" list="modality-options"
+                placeholder="Presencial">
+              <datalist id="modality-options">
+                <option value="Presencial"></option>
+                <option value="Online"></option>
+                <option value="Presencial | Online"></option>
+              </datalist>
+              <small class="hint">Varias, separadas por comas.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 03 IMAGEN -->
+        <fieldset class="card">
+          <legend>03 · Imagen de la tarjeta y de la ficha</legend>
+
+          <div class="media-row">
+            <div class="thumb" id="image-thumb">
+              <img id="image-preview" alt="" hidden>
+              <span id="image-placeholder">Sin imagen</span>
+            </div>
+
+            <div class="media-fields">
+              <label class="field">
+                <span class="label">Ruta de la imagen</span>
+                <input type="text" data-field="image" placeholder="./assets/images/programs/alta-pasteleria.png">
+                <small class="msg" data-msg="image"></small>
+              </label>
+              <div class="inline">
+                <button class="btn btn-ghost btn-small" type="button" data-upload="image">Subir imagen…</button>
+                <small class="hint">Se sube al repositorio en <code>assets/images/programs/</code>.</small>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 04 PDF -->
+        <fieldset class="card">
+          <legend>04 · Ficha completa en PDF</legend>
+
+          <div class="segmented" role="radiogroup" aria-label="Tipo de PDF">
+            <label><input type="radio" name="pdf-mode" value="single" checked> Un único PDF</label>
+            <label><input type="radio" name="pdf-mode" value="multi"> Un PDF por modalidad</label>
+          </div>
+
+          <div id="pdf-single">
+            <label class="field">
+              <span class="label">Ruta del PDF</span>
+              <input type="text" data-field="pdf" placeholder="./documents/mi-programa.pdf">
+              <small class="msg" data-msg="pdf"></small>
+            </label>
+            <div class="inline">
+              <button class="btn btn-ghost btn-small" type="button" data-upload="pdf">Subir PDF…</button>
+              <small class="hint">Se sube al repositorio en <code>documents/</code>.</small>
+            </div>
+          </div>
+
+          <div id="pdf-multi" hidden>
+            <div id="pdf-rows" class="pdf-rows"></div>
+            <small class="msg" data-msg="pdfs"></small>
+            <button class="btn btn-ghost btn-small" id="btn-add-pdf" type="button">+ Añadir PDF</button>
+          </div>
+        </fieldset>
+
+        <!-- 05 CONTENIDO -->
+        <fieldset class="card">
+          <legend>05 · Contenido de la ficha</legend>
+
+          <label class="field">
+            <span class="label">Resumen</span>
+            <textarea data-field="summary" rows="5"></textarea>
+            <small class="msg" data-msg="summary"></small>
+          </label>
+
+          <label class="field">
+            <span class="label">¿Qué aprenderás?</span>
+            <textarea data-field="highlights" data-kind="lines" rows="8"></textarea>
+            <small class="hint">Un punto por línea.</small>
+            <small class="msg" data-msg="highlights"></small>
+          </label>
+
+          <label class="field">
+            <span class="label">Salidas profesionales</span>
+            <textarea data-field="careerPaths" data-kind="lines" rows="6"></textarea>
+            <small class="hint">Una salida por línea.</small>
+            <small class="msg" data-msg="careerPaths"></small>
+          </label>
+
+          <label class="field">
+            <span class="label">Requisitos de acceso (opcional)</span>
+            <textarea data-field="requirements" rows="4"></textarea>
+            <small class="hint">Si lo dejas vacío, la ficha no muestra el bloque «Requisitos de acceso».</small>
+          </label>
+        </fieldset>
+
+        <!-- 06 OPCIONAL -->
+        <fieldset class="card">
+          <legend>06 · Botón de solicitud y vídeo (opcional)</legend>
+
+          <div class="grid">
+            <label class="field">
+              <span class="label">URL del botón «Solicitar información»</span>
+              <input type="url" data-field="ctaUrl" placeholder="https://…">
+              <small class="hint">Sin URL, el botón no aparece.</small>
+              <small class="msg" data-msg="ctaUrl"></small>
+            </label>
+
+            <label class="field">
+              <span class="label">Texto del botón</span>
+              <input type="text" data-field="ctaLabel" placeholder="Solicitar información">
+              <small class="msg" data-msg="ctaLabel"></small>
+            </label>
+
+            <label class="field full">
+              <span class="label">URL del vídeo</span>
+              <input type="url" data-field="video" placeholder="https://www.youtube.com/watch?v=…">
+              <small class="msg" data-msg="video"></small>
+            </label>
+          </div>
+        </fieldset>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Selector de archivos compartido para las subidas -->
+  <input type="file" id="file-picker" hidden>
+  <input type="file" id="import-picker" accept="application/json,.json" hidden>
+
+  <!-- ======================================
+       DIÁLOGO · CONEXIÓN CON GITHUB
+  ======================================= -->
+  <dialog class="modal" id="github-dialog" aria-labelledby="github-title">
+    <form method="dialog" id="github-form">
+      <h2 id="github-title">Conexión con GitHub</h2>
+      <p class="modal-text">
+        El panel publica escribiendo directamente en tu repositorio. Necesita un <strong>token personal
+          fine-grained</strong> limitado a este repositorio.
+      </p>
+
+      <ol class="steps">
+        <li>GitHub → <em>Settings → Developer settings → Fine-grained tokens → Generate new token</em>.</li>
+        <li><em>Repository access</em>: solo este repositorio.</li>
+        <li><em>Permissions → Contents</em>: <strong>Read and write</strong>. Nada más.</li>
+      </ol>
+
+      <div class="grid">
+        <label class="field">
+          <span class="label">Propietario</span>
+          <input type="text" id="gh-owner" placeholder="mi-usuario" required>
+        </label>
+        <label class="field">
+          <span class="label">Repositorio</span>
+          <input type="text" id="gh-repo" placeholder="mbch-brochure" required>
+        </label>
+        <label class="field">
+          <span class="label">Rama</span>
+          <input type="text" id="gh-branch" placeholder="main" required>
+        </label>
+        <label class="field">
+          <span class="label">Token</span>
+          <input type="password" id="gh-token" placeholder="github_pat_…" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="hint">El token se guarda solo en este navegador (localStorage). Usa «Desconectar» en equipos
+        compartidos.</p>
+      <p class="msg" id="gh-feedback" role="status"></p>
+
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-small" id="gh-disconnect" type="button">Desconectar</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="gh-cancel" type="button">Cerrar</button>
+        <button class="btn btn-ghost" id="gh-test" type="button">Probar</button>
+        <button class="btn btn-primary" id="gh-save" type="submit" value="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ======================================
+       DIÁLOGO · PUBLICAR
+  ======================================= -->
+  <dialog class="modal" id="publish-dialog" aria-labelledby="publish-title">
+    <form method="dialog" id="publish-form">
+      <h2 id="publish-title">Publicar cambios</h2>
+      <div id="publish-summary" class="diff"></div>
+
+      <label class="field">
+        <span class="label">Mensaje del cambio (commit)</span>
+        <input type="text" id="publish-message">
+      </label>
+
+      <p class="hint" id="publish-target"></p>
+      <p class="msg" id="publish-feedback" role="status"></p>
+
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="publish-cancel" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="publish-confirm" type="submit" value="publish">Publicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ======================================
+       DIÁLOGO · CONFIRMAR
+  ======================================= -->
+  <dialog class="modal modal-small" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p class="modal-text" id="confirm-message"></p>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" value="cancel">Cancelar</button>
+        <button class="btn btn-primary" id="confirm-ok" value="ok">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+# MBCH · Interactive Brochure
+
+Brochure interactivo de **Martín Berasategui Culinary Hub**. Sitio estático (HTML5 + CSS3 + JavaScript vanilla con módulos ES), sin frameworks ni paso de build. Compatible con GitHub Pages (todas las rutas son relativas).
+
+## Estructura
+
+```
+index.html          Estructura y contenido editorial de la página
+data/
+  programs.json     Catálogo de programas (lo edita el panel admin/; también se puede editar a mano)
+admin/
+  index.html        Gestor de programas (CMS) → https://TU-USUARIO.github.io/TU-REPO/admin/
+  admin.css · admin.js · schema.js · github.js
+css/
+  tokens.css        Fuente central de diseño: fuentes locales, colores, tipografía, espaciado, radios, z-index…
+  styles.css        Estilos, organizados en bloques numerados que siguen el orden de la página
+js/
+  app.js            Punto de entrada: arranca cada módulo
+  data.js           Contenido: categorías, titulaciones, admisión + carga de data/programs.json
+  utils.js          escapeHTML, validación de URLs, renderList
+  dialogs.js        Apertura/cierre de TODOS los popups (<dialog>) y bloqueo de scroll
+  navigation.js     Menú móvil y enlace activo (IntersectionObserver)
+  catalog.js        Buscador, filtros, tarjetas y ficha de programa
+  admissions.js     Proceso, requisitos y documentación de la sección Admisión
+  degrees.js        Popup de titulaciones y lightbox de diplomas
+assets/             (no incluido en la entrega) images/, fonts/
+documents/          (no incluido en la entrega) PDFs de los programas
+```
+
+> `assets/` y `documents/` no formaban parte de los archivos recibidos: copia aquí tus carpetas originales con los mismos nombres.
+
+## Convenciones
+
+- **Tokens primero.** Colores, pesos y tamaños de fuente, radios y transiciones se leen de `tokens.css`. Si un valor se repite, se añade un token en vez de repetir el literal.
+- **Orden del CSS = orden de la página.** `styles.css` va de lo general (reset, componentes compartidos, header) a cada sección (`SECTION 01…07`), footer, popups, ficha de programa, animaciones y responsive.
+- **Cascada.** No hay selectores duplicados: cada selector aparece una sola vez por contexto. La ficha de programa conserva el ámbito `#program-dialog` (ID) para mantener su especificidad.
+- **Popups.** Cualquier elemento con `data-dialog-target="id-del-dialog"` abre ese `<dialog>`. Cierre por botón (`.institution-dialog-close` / `.dialog-close`), clic en el fondo y Esc se gestionan en `dialogs.js`.
+- **Contenido.** Los textos editoriales viven en `index.html` y `data.js`. Los **programas** viven en `data/programs.json` y se gestionan desde el panel `admin/` (ver más abajo); la tarjeta, la ficha y el filtrado se generan solos. El esquema de un programa está documentado en la cabecera de `data.js`.
+- **Rutas.** Siempre relativas: `./assets/…` en HTML y JS, `../assets/…` en CSS.
+
+## Probar en local
+
+Los módulos ES requieren servir los archivos por HTTP (no vale abrir `index.html` con doble clic):
+
+```bash
+python3 -m http.server 8000
+# → http://localhost:8000
+```
+
+Más detalle de la auditoría, el código eliminado y los puntos pendientes: `../mbch-audit/INFORME-AUDITORIA.md`.
+
+## Gestor de programas (CMS)
+
+`/admin/` es un panel estático (sin servidor ni build) para crear, editar, ordenar, duplicar y eliminar programas sin tocar código.
+
+**Cómo funciona.** El panel carga `data/programs.json`, lo edita en memoria (con borrador automático en el navegador) y, al pulsar **Publicar cambios**, hace un commit de ese archivo en tu repositorio mediante la API de GitHub. GitHub Pages republica la web en ~1 minuto. Las imágenes y los PDFs se suben al repositorio (`assets/images/programs/` y `documents/`) desde el propio formulario.
+
+**Configuración (una vez por navegador).**
+1. GitHub → *Settings → Developer settings → Fine-grained tokens → Generate new token*.
+2. *Repository access*: solo este repositorio. *Permissions → Contents*: **Read and write**.
+3. Abre `/admin/`, pulsa **GitHub: sin conectar**, rellena propietario, repositorio, rama y token, y pulsa *Guardar*.
+
+El token se guarda solo en el `localStorage` de ese navegador; «Desconectar» lo borra. Quien no tenga un token con permiso de escritura puede abrir el panel pero no publicar nada.
+
+**Sin GitHub.** *Exportar JSON* descarga `programs.json` para sustituir `data/programs.json` a mano; *Importar* carga uno existente.
+
+**Validación.** Bloquea la publicación (errores): código vacío o repetido, título vacío, categoría inválida, URLs que no sean `http(s)`, PDFs que no terminen en `.pdf`. Avisa sin bloquear (avisos): falta imagen, resumen, «¿Qué aprenderás?», salidas, fecha o duración.
+
+**Añadir un campo nuevo a los programas.** Añádelo en `admin/schema.js` (`KEY_ORDER`, validación), en el formulario de `admin/index.html` con `data-field="nombre"` y úsalo en `js/catalog.js`. El panel conserva sin tocar cualquier clave que no conozca.
+
+**Pruebas locales.** `python3 -m http.server 8000` y abre `http://localhost:8000/admin/` (sin token solo se puede editar, importar y exportar).
