@@ -348,7 +348,7 @@
   },
   {
     "id": "75047_P_MFP",
-    "title": "Dirección en Alta Cocina",
+    "title": "Dirección en Alta Cocina Test",
     "category": "master",
     "fecha": "Abril 2027",
     "area": "Cocina y Gastronomía",
@@ -464,8 +464,7 @@
       "Gerente o propietario/a de establecimientos gastronómicos.",
       "Emprendedor/a de negocios gastronómicos.",
       "Profesional especializado en alta gastronomía, desarrollo de producto e innovación culinaria."
-    ],
-    "requirements": ""
+    ]
   },
   {
     "id": "77001_P_CFGM",
@@ -506,7 +505,6 @@
       "Profesional de servicios de alimentos y bebidas.",
       "Emprendedor/a de un negocio gastronómico.",
       "Gerente o propietario/a de una tienda de alimentación de alta gama."
-    ],
-    "requirements": ""
+    ]
   }
 ]
