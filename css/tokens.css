@@ -148,12 +148,14 @@
   --font-size-sm: 0.6rem;
   --font-size-base: 0.7rem;
   --font-size-lg: 0.8rem;
-  --font-size-xl: 1rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 3rem;
+  --font-size-xl: 0.92rem;
+  --font-size-2xl: 1.3rem;
+  --font-size-3xl: 1.7rem;
+  --font-size-4xl: clamp(2rem, 2.7vw, 2.55rem);
 
-  --font-size-display: 3.5rem;
+  --font-size-display: clamp(2.25rem, 3.1vw, 2.95rem);
+  --font-size-5xl: clamp(2.25rem, 3.6vw, 3.4rem);
+  --font-size-6xl: clamp(2.5rem, 4vw, 3.8rem);
 
 
   /* Font weights */
@@ -190,7 +192,13 @@
 
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
 
-  --header-height: 88px;
+  --header-height: 76px;
+
+  /* Secciones de página: fluidas según el ancho de pantalla */
+  --section-pad-top: clamp(80px, 7.5vw, 120px);
+  --section-pad-bottom: clamp(56px, 4.5vw, 82px);
+  --section-pad-x: clamp(24px, 4vw, 54px);
+  --section-min-height: 85svh;
 
 
   /* -------------------------------------------------------

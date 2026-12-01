@@ -4,12 +4,13 @@
 <head>
 
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("cms-pending");setTimeout(function(){document.documentElement.classList.remove("cms-pending")},2500)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
-  <meta name="description"
+  <meta data-cms-content="meta.description" name="description"
     content="Descubre Martín Berasategui Culinary Hub: formación gastronómica, alta cocina, gestión e innovación en Barcelona.">
 
-  <title>Martín Berasategui Culinary Hub | Brochure interactivo</title>
+  <title data-cms="meta.title" data-cms-label="Título de la pestaña del navegador">Martín Berasategui Culinary Hub | Brochure interactivo</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,18 +35,18 @@
 
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Martín Berasategui Culinary Hub - Inicio">
-      <img src="./assets/logos/mbch-logo.svg" alt="Martín Berasategui Culinary Hub" class="brand-logo">
+      <img data-cms-img="nav.img01" data-cms-label="Logotipo" src="./assets/logos/mbch-logo.svg" alt="Martín Berasategui Culinary Hub" class="brand-logo">
     </a>
 
 
-    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+    <nav data-cms-block="Menú" class="main-nav" id="main-nav" aria-label="Navegación principal">
       <a href="#home" class="nav-link active"></a>
-      <a href="#institution" class="nav-link">La Institución</a>
-      <a href="#culture" class="nav-link">Cultura y Formación</a>
-      <a href="#catalog" class="nav-link">Oferta Académica</a>
-      <a href="#professional-skills" class="nav-link">Carreras Profesionales</a>
-      <a href="#experience" class="nav-link">Barcelona</a>
-      <a href="#admissions" class="nav-link">Admisión</a>
+      <a data-cms="nav.01" data-cms-label="Enlace del menú" href="#institution" class="nav-link">La Institución</a>
+      <a data-cms="nav.02" data-cms-label="Enlace del menú" href="#culture" class="nav-link">Cultura y Formación</a>
+      <a data-cms="nav.03" data-cms-label="Enlace del menú" href="#catalog" class="nav-link">Oferta Académica</a>
+      <a data-cms="nav.04" data-cms-label="Enlace del menú" href="#professional-skills" class="nav-link">Carreras Profesionales</a>
+      <a data-cms="nav.05" data-cms-label="Enlace del menú" href="#experience" class="nav-link">Barcelona</a>
+      <a data-cms="nav.06" data-cms-label="Enlace del menú" href="#admissions" class="nav-link">Admisión</a>
     </nav>
 
 
@@ -68,16 +69,16 @@
       <div class="hero-image" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <p class="eyebrow">
+        <p data-cms="hero.01" data-cms-label="Etiqueta superior" class="eyebrow">
           MARTÍN BERASATEGUI
         </p>
 
-        <h1 id="hero-title">
+        <h1 data-cms="hero.02" data-cms-label="Título" id="hero-title">
           La cima de la gastronomía
           <em>como estándar formativo.</em>
         </h1>
 
-        <p class="hero-description">
+        <p data-cms="hero.03" data-cms-label="Texto" class="hero-description">
           La escuela de gastronomía de <strong>Martín Berasategui</strong> el chef español con mas Estrellas Michelín de
           España. Un proyecto con identidad propia que lleva
           su visión de la <strong>alta cocina</strong> a la formación de las nuevas generaciones. <strong>Excelencia,
@@ -85,7 +86,7 @@
             técnica, disciplina, respeto por el producto e innovación</strong> se unen para formar a los profesionales
           que definirán el <strong>futuro de la gastronomía</strong>.
         </p>
-        <p class="hero-description">
+        <p data-cms="hero.04" data-cms-label="Texto" class="hero-description">
           La experiencia de Martín Berasategui va más allá de la excelencia gastronómica. Su capacidad para transformar
           una cultura culinaria en <strong>marcas, proyectos y modelos de negocio </strong>ha impulsado iniciativas
           con proyección
@@ -95,28 +96,28 @@
         <!-- Indicadores de prestigio y excelencia -->
         <div class="hero-highlights" aria-label="Excelencia de la escuela">
 
-          <div class="hero-highlight">
-            <span class="hero-highlight-value">12</span>
-            <span class="hero-highlight-label">Estrellas Michelin</span>
+          <div data-cms-block="Cifra 1" class="hero-highlight">
+            <span data-cms="hero.05" data-cms-label="Cifra" class="hero-highlight-value">12</span>
+            <span data-cms="hero.06" data-cms-label="Descripción de la cifra" class="hero-highlight-label">Estrellas Michelin</span>
           </div>
 
-          <div class="hero-highlight">
-            <span class="hero-highlight-value">50+</span>
-            <span class="hero-highlight-label">Años dedicados a la gastronomía</span>
+          <div data-cms-block="Cifra 2" class="hero-highlight">
+            <span data-cms="hero.07" data-cms-label="Cifra" class="hero-highlight-value">50+</span>
+            <span data-cms="hero.08" data-cms-label="Descripción de la cifra" class="hero-highlight-label">Años dedicados a la gastronomía</span>
           </div>
-          <div class="hero-highlight">
-            <span class="hero-highlight-value">+3400</span>
-            <span class="hero-highlight-label">Estudiantes </span>
+          <div data-cms-block="Cifra 3" class="hero-highlight">
+            <span data-cms="hero.09" data-cms-label="Cifra" class="hero-highlight-value">+3400</span>
+            <span data-cms="hero.10" data-cms-label="Descripción de la cifra" class="hero-highlight-label">Estudiantes </span>
           </div>
 
-          <div class="hero-highlight">
-            <span class="hero-highlight-value">+45</span>
-            <span class="hero-highlight-label">NACIONALIDADES CADA AÑO </span>
+          <div data-cms-block="Cifra 4" class="hero-highlight">
+            <span data-cms="hero.11" data-cms-label="Cifra" class="hero-highlight-value">+45</span>
+            <span data-cms="hero.12" data-cms-label="Descripción de la cifra" class="hero-highlight-label">NACIONALIDADES CADA AÑO </span>
           </div>
 
         </div>
 
-        <a class="button button-primary" href="#institution">
+        <a data-cms="hero.13" data-cms-label="Texto del botón" class="button button-primary" href="#institution">
           Descubrir Martín Berasategui Culinary Hub
           <span aria-hidden="true">↗</span>
         </a>
@@ -130,9 +131,9 @@
 ======================================= -->
 
     <section class="institution-section" id="institution" aria-labelledby="institution-title">
-      <div class="section-heading">
-        <h2 id="institution-title">Una base sólida para <em>tu futuro.</em></h2>
-        <p>
+      <div data-cms-block="Cabecera" class="section-heading">
+        <h2 data-cms="institution.01" data-cms-label="Título" id="institution-title">Una base sólida para <em>tu futuro.</em></h2>
+        <p data-cms="institution.02" data-cms-label="Texto">
           Una historia ligada a la evolución de la gastronomía, el respaldo de
           instituciones de referencia y una formación con distintas opciones de titulación.
         </p>
@@ -140,64 +141,64 @@
 
       <div class="institution-grid">
         <!-- 01. NUESTRA HISTORIA -->
-        <article class="institution-card">
+        <article data-cms-block="Tarjeta 1" class="institution-card">
           <div class="institution-card-image">
-            <img src="./assets/images/institution-campus.jpg" alt="Martín Berasategui Culinary Hub" loading="lazy">
+            <img data-cms-img="institution.img01" data-cms-label="Imagen" src="./assets/images/institution-campus.jpg" alt="Martín Berasategui Culinary Hub" loading="lazy">
           </div>
-          <span class="category-number">01 / LA ESCUELA</span>
-          <h3>Cómo entendemos la gastronomía</h3>
-          <p>
+          <span data-cms="institution.03" data-cms-label="Etiqueta numerada" class="category-number">01 / LA ESCUELA</span>
+          <h3 data-cms="institution.04" data-cms-label="Título">Cómo entendemos la gastronomía</h3>
+          <p data-cms="institution.05" data-cms-label="Texto">
             De un proyecto especializado en gastronomía a una nueva etapa que integra la cultura culinaria de Martín
             Berasategui.
           </p>
-          <a class="text-link" href="#institution-history-dialog" data-dialog-target="institution-history-dialog"
+          <a data-cms="institution.06" data-cms-label="Texto del enlace" class="text-link" href="#institution-history-dialog" data-dialog-target="institution-history-dialog"
             role="button" aria-haspopup="dialog">
             Conocer la Escuela <span aria-hidden="true">↗</span>
           </a>
         </article>
 
         <!-- 02. UB Y PLANETA -->
-        <article class="institution-card">
+        <article data-cms-block="Tarjeta 2" class="institution-card">
           <div class="institution-card-image">
-            <img src="./assets/images/institution-degrees.jpg" alt="Respaldo académico e institucional" loading="lazy">
+            <img data-cms-img="institution.img02" data-cms-label="Imagen" src="./assets/images/institution-degrees.jpg" alt="Respaldo académico e institucional" loading="lazy">
           </div>
-          <span class="category-number">02 / RESPALDO INSTITUCIONAL</span>
-          <h3>Universitat de Barcelona y Planeta Formación Universidades</h3>
-          <p>
+          <span data-cms="institution.07" data-cms-label="Etiqueta numerada" class="category-number">02 / RESPALDO INSTITUCIONAL</span>
+          <h3 data-cms="institution.08" data-cms-label="Título">Universitat de Barcelona y Planeta Formación Universidades</h3>
+          <p data-cms="institution.09" data-cms-label="Texto">
             Descubre el papel de las instituciones que respaldan el proyecto y
             la formación académica.
           </p>
-          <a class="text-link" href="#institution-support-dialog" data-dialog-target="institution-support-dialog"
+          <a data-cms="institution.10" data-cms-label="Texto del enlace" class="text-link" href="#institution-support-dialog" data-dialog-target="institution-support-dialog"
             role="button" aria-haspopup="dialog">
             Conocer nuestro respaldo <span aria-hidden="true">↗</span>
           </a>
         </article>
 
         <!-- 03. TITULACIONES -->
-        <article class="institution-card">
+        <article data-cms-block="Tarjeta 3" class="institution-card">
           <div class="institution-card-image">
-            <img src="./assets/images/institution-reconocimiento.jpg"
+            <img data-cms-img="institution.img03" data-cms-label="Imagen" src="./assets/images/institution-reconocimiento.jpg"
               alt="Formación gastronómica y desarrollo profesional" loading="lazy">
           </div>
-          <span class="category-number">03 / TITULACIONES</span>
-          <h3>Una formación con reconocimiento</h3>
-          <p>
+          <span data-cms="institution.11" data-cms-label="Etiqueta numerada" class="category-number">03 / TITULACIONES</span>
+          <h3 data-cms="institution.12" data-cms-label="Título">Una formación con reconocimiento</h3>
+          <p data-cms="institution.13" data-cms-label="Texto">
             Consulta los tipos de título y las características académicas
             asociadas a cada programa.
           </p>
-          <a class="text-link" href="#degrees-dialog" data-dialog-target="degrees-dialog" role="button"
+          <a data-cms="institution.14" data-cms-label="Texto del enlace" class="text-link" href="#degrees-dialog" data-dialog-target="degrees-dialog" role="button"
             aria-haspopup="dialog">
             Explorar titulaciones <span aria-hidden="true">↗</span>
           </a>
         </article>
       </div>
 
-      <div class="professional-cta">
-        <p>
+      <div data-cms-block="Llamada final" class="professional-cta">
+        <p data-cms="institution.15" data-cms-label="Texto">
           Descubre los valores, la cultura y la visión gastronómica
           que definen nuestra manera de entender la formación.
         </p>
-        <a class="button button-primary" href="#culture">
+        <a data-cms="institution.16" data-cms-label="Texto del botón" class="button button-primary" href="#culture">
           Cultura y Formación <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -209,16 +210,16 @@
 ======================================= -->
     <dialog class="institution-dialog" id="institution-history-dialog" aria-labelledby="institution-history-title">
       <div class="institution-dialog-header">
-        <p class="eyebrow">LA ESCUELA</p>
+        <p data-cms="history.01" data-cms-label="Etiqueta superior" class="eyebrow">LA ESCUELA</p>
         <button class="institution-dialog-close" type="button" aria-label="Cerrar ventana">×</button>
       </div>
 
       <div class="institution-dialog-content">
-        <section class="institution-history">
-          <h2 id="institution-history-title">
+        <section data-cms-block="Introducción" class="institution-history">
+          <h2 data-cms="history.02" data-cms-label="Título" id="institution-history-title">
             Una historia de evolución y <em>excelencia.</em>
           </h2>
-          <p class="institution-history-intro">
+          <p data-cms="history.03" data-cms-label="Texto" class="institution-history-intro">
             Producto, cocina, sala, gestión, negocio, cultura y
             experiencia se aprenden conectados, porque así
             funcionan en el sector. Por eso la técnica y la gestión
@@ -235,60 +236,60 @@
           </p>
 
           <div class="institution-timeline">
-            <article class="timeline-item">
-              <span class="timeline-year">2022</span>
+            <article data-cms-block="Hito 1" class="timeline-item">
+              <span data-cms="history.04" data-cms-label="Año" class="timeline-year">2022</span>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
-                <span class="timeline-kicker">LOS INICIOS</span>
-                <h3>Nace Barcelona Culinary Hub</h3>
-                <p>
+                <span data-cms="history.05" data-cms-label="Etiqueta" class="timeline-kicker">LOS INICIOS</span>
+                <h3 data-cms="history.06" data-cms-label="Título">Nace Barcelona Culinary Hub</h3>
+                <p data-cms="history.07" data-cms-label="Texto">
                   La escuela inicia su trayectoria como parte de Planeta Formación
                   y Universidades, con una propuesta que conecta gastronomía,
                   técnica culinaria y gestión de negocios de restauración.
                 </p>
                 <div class="timeline-brand">
-                  <img src="./assets/logos/bch-logo.svg" alt="Barcelona Culinary Hub" loading="lazy">
+                  <img data-cms-img="history.img01" data-cms-label="Logotipo" src="./assets/logos/bch-logo.svg" alt="Barcelona Culinary Hub" loading="lazy">
                 </div>
               </div>
             </article>
 
-            <article class="timeline-item">
-              <span class="timeline-year">2026</span>
+            <article data-cms-block="Hito 2" class="timeline-item">
+              <span data-cms="history.08" data-cms-label="Año" class="timeline-year">2026</span>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
-                <span class="timeline-kicker">UNA NUEVA ETAPA</span>
-                <h3>Martín Berasategui se incorpora al proyecto</h3>
-                <p>
+                <span data-cms="history.09" data-cms-label="Etiqueta" class="timeline-kicker">UNA NUEVA ETAPA</span>
+                <h3 data-cms="history.10" data-cms-label="Título">Martín Berasategui se incorpora al proyecto</h3>
+                <p data-cms="history.11" data-cms-label="Texto">
                   El 24 de marzo se presenta una nueva etapa de la escuela bajo la
                   denominación Barcelona Culinary Hub by Martín Berasategui.
                   Su cultura se integra en la propuesta académica, con especial
                   atención al respeto por el producto, el rigor técnico y la creatividad.
                 </p>
-                <p>
+                <p data-cms="history.12" data-cms-label="Texto">
                   La nueva etapa contempla un Comité de Excelencia Académico-Culinaria
                   y la incorporación de Philippe Labbé a la dirección técnica.
                 </p>
                 <div class="timeline-brand">
-                  <img src="./assets/logos/bch-by-martin-logo.svg" alt="Barcelona Culinary Hub by Martín Berasategui"
+                  <img data-cms-img="history.img02" data-cms-label="Logotipo" src="./assets/logos/bch-by-martin-logo.svg" alt="Barcelona Culinary Hub by Martín Berasategui"
                     loading="lazy">
                 </div>
               </div>
             </article>
 
-            <article class="timeline-item">
-              <span class="timeline-year">HOY</span>
+            <article data-cms-block="Hito 3" class="timeline-item">
+              <span data-cms="history.13" data-cms-label="Año" class="timeline-year">HOY</span>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
-                <span class="timeline-kicker">EVOLUCIÓN DE MARCA</span>
-                <h3>Martín Berasategui Culinary Hub</h3>
-                <p>
+                <span data-cms="history.14" data-cms-label="Etiqueta" class="timeline-kicker">EVOLUCIÓN DE MARCA</span>
+                <h3 data-cms="history.15" data-cms-label="Título">Martín Berasategui Culinary Hub</h3>
+                <p data-cms="history.16" data-cms-label="Texto">
                   La escuela evoluciona hacia una identidad que sitúa a Martín
                   Berasategui en el centro de su propuesta, manteniendo su conexión
                   con Planeta Formación Universidades y su especialización en
                   formación gastronómica.
                 </p>
                 <div class="timeline-brand">
-                  <img src="./assets/logos/mbch-logo-negro.svg" alt="Martín Berasategui Culinary Hub" loading="lazy">
+                  <img data-cms-img="history.img03" data-cms-label="Logotipo" src="./assets/logos/mbch-logo-negro.svg" alt="Martín Berasategui Culinary Hub" loading="lazy">
                 </div>
               </div>
             </article>
@@ -303,55 +304,55 @@
 ======================================= -->
     <dialog class="institution-dialog" id="institution-support-dialog" aria-labelledby="institution-support-title">
       <div class="institution-dialog-header">
-        <p class="eyebrow">RESPALDO INSTITUCIONAL</p>
+        <p data-cms="support.01" data-cms-label="Etiqueta superior" class="eyebrow">RESPALDO INSTITUCIONAL</p>
         <button class="institution-dialog-close" type="button" aria-label="Cerrar ventana">×</button>
       </div>
       <div class="institution-dialog-content">
 
 
-        <section class="degrees-intro">
-          <p class="eyebrow">UNIVERSITAT DE BARCELONA</p>
-          <h2 id="institution-support-title">Respaldo académico en los programas correspondientes</h2>
-          <p>
+        <section data-cms-block="Bloque 1" class="degrees-intro">
+          <p data-cms="support.02" data-cms-label="Etiqueta superior" class="eyebrow">UNIVERSITAT DE BARCELONA</p>
+          <h2 data-cms="support.03" data-cms-label="Título" id="institution-support-title">Respaldo académico en los programas correspondientes</h2>
+          <p data-cms="support.04" data-cms-label="Texto">
             La Universidad de Barcelona (UB) es una institución académica líder en España y reconocida
             internacionalmente. Fundada en 1450, con más de 560 años de historia, cuenta con una larga trayectoria de
             excelencia educativa y contribuciones significativas a la sociedad.</p>
-          <p>
+          <p data-cms="support.05" data-cms-label="Texto">
             La Universidad de Barcelona es considerada la mejor universidad de España según la mayoría de los rankings
             internacionales. A nivel europeo, su posición varía entre el rango de 18 a 90, dependiendo de los
             parámetros utilizados. A nivel mundial, se sitúa entre la posición 60 y 200, según el método de cálculo
             utilizado.</p>
           <div class="institution-origin-logo-ub">
-            <img src="./assets/logos/ub-logo-blanco.svg" alt="Universitat de Barcelona" loading="lazy">
+            <img data-cms-img="support.img01" data-cms-label="Logotipo" src="./assets/logos/ub-logo-blanco.svg" alt="Universitat de Barcelona" loading="lazy">
           </div>
-          <h3> THE World University Rankings by subject 2024</h3>
+          <h3 data-cms="support.06" data-cms-label="Título"> THE World University Rankings by subject 2024</h3>
 
-          <h4> - 1.ª mejor universidad española en Empresa y Economía.</h4>
-          <p>
+          <h4 data-cms="support.07" data-cms-label="Subtítulo"> - 1.ª mejor universidad española en Empresa y Economía.</h4>
+          <p data-cms="support.08" data-cms-label="Texto">
             La Universidad de Barcelona ocupa posiciones destacadas en los rankings internacionales que ofrecen datos
             para el ámbito de la empresa, incluyendo los prestigiosos QS World University Rankings y THE World
             University Rankings.</p>
 
-          <h3> University Ranking by Academic Performance 2023</h3>
-          <p>1.ª universidad española.</p>
+          <h3 data-cms="support.09" data-cms-label="Título"> University Ranking by Academic Performance 2023</h3>
+          <p data-cms="support.10" data-cms-label="Texto">1.ª universidad española.</p>
 
-          <h3> CWUR World University Rankings 2023-2024</h3>
-          <p>1.ª universidad española.</p>
+          <h3 data-cms="support.11" data-cms-label="Título"> CWUR World University Rankings 2023-2024</h3>
+          <p data-cms="support.12" data-cms-label="Texto">1.ª universidad española.</p>
 
-          <h3> CWTS Leiden Ranking 2023</h3>
-          <p> 1.ª universidad española.</p>
-          <p>
+          <h3 data-cms="support.13" data-cms-label="Título"> CWTS Leiden Ranking 2023</h3>
+          <p data-cms="support.14" data-cms-label="Texto"> 1.ª universidad española.</p>
+          <p data-cms="support.15" data-cms-label="Texto">
             Según las condiciones de cada programa, el alumno puede obtener una
             titulación universitaria de la UB y un título propio de Martín
             Berasategui Culinary Hub.
           </p>
         </section>
-        <section class="degrees-intro">
-          <p class="eyebrow">PLANETA FORMACIÓN UNIVERSIDADES</p>
-          <h2>
+        <section data-cms-block="Bloque 2" class="degrees-intro">
+          <p data-cms="support.16" data-cms-label="Etiqueta superior" class="eyebrow">PLANETA FORMACIÓN UNIVERSIDADES</p>
+          <h2 data-cms="support.17" data-cms-label="Título">
             Un proyecto educativo conectado <em>con el futuro.</em>
           </h2>
-          <p class="institution-dialog-intro">
+          <p data-cms="support.18" data-cms-label="Texto" class="institution-dialog-intro">
             Martín Berasategui Culinary Hub forma parte de Planeta Formación Universidades, la división de formación de
             Grupo
             Planeta, la red internacional de educación superior de Grupo Planeta. Cuenta con veintidós instituciones
@@ -360,7 +361,7 @@
             negocios, universidades, escuelas superiores especializadas y centros de formación profesional.
           </p>
           <div class="institution-origin-logo-pfu">
-            <img src="./assets/logos/planeta-formacion-universidades.svg" alt="Planeta Formación Universidades"
+            <img data-cms-img="support.img02" data-cms-label="Logotipo" src="./assets/logos/planeta-formacion-universidades.svg" alt="Planeta Formación Universidades"
               loading="lazy">
           </div>
         </section>
@@ -378,9 +379,9 @@
       <div class="institution-dialog-header">
         <!-- SELECTOR DE CATEGORÍA -->
         <select id="degrees-category-select" class="degrees-category-select" aria-label="Seleccionar tipo de formación">
-          <option value="master">Titulaciones - Máster</option>
-          <option value="grado">Titulaciones - Grado universitario</option>
-          <option value="fp">Titulaciones - Formación Profesional (CCFF)</option>
+          <option data-cms="degreesDialog.01" data-cms-label="Opción del selector" value="master">Titulaciones - Máster</option>
+          <option data-cms="degreesDialog.02" data-cms-label="Opción del selector" value="grado">Titulaciones - Grado universitario</option>
+          <option data-cms="degreesDialog.03" data-cms-label="Opción del selector" value="fp">Titulaciones - Formación Profesional (CCFF)</option>
         </select>
         <button class="institution-dialog-close" type="button" aria-label="Cerrar ventana">×</button>
       </div>
@@ -390,11 +391,11 @@
       <div class="institution-dialog-content degrees-dialog-content">
 
         <!-- INTRO -->
-        <section class="degrees-intro">
+        <section data-cms-block="Bloque" class="degrees-intro">
 
-          <p class="eyebrow">RESPALDO ACADÉMICO</p>
+          <p data-cms="degreesDialog.04" data-cms-label="Etiqueta superior" class="eyebrow">RESPALDO ACADÉMICO</p>
 
-          <h2 id="degrees-dialog-title">
+          <h2 data-cms="degreesDialog.05" data-cms-label="Título" id="degrees-dialog-title">
             Una formación con distintas opciones de titulación.
           </h2>
 
@@ -455,14 +456,14 @@
 
         <!-- INTRODUCCIÓN -->
 
-        <div class="section-heading">
+        <div data-cms-block="Cabecera" class="section-heading">
 
-          <h2 id="culture-title">
+          <h2 data-cms="culture.01" data-cms-label="Título" id="culture-title">
             Mucho más que estudiar gastronomía.<br>
             <em>Aprende, practica y supera tus límites.</em>
           </h2>
 
-          <p>
+          <p data-cms="culture.02" data-cms-label="Texto">
             Una formación que va más allá de la técnica. Aprende a través
             del rigor, la práctica y una cultura de trabajo que entiende
             la excelencia como una actitud diaria.
@@ -473,65 +474,65 @@
 
         <div class="formation-values">
 
-          <article class="formation-value">
+          <article data-cms-block="Valor 1" class="formation-value">
             <div class="formation-value-image">
-              <img src="./assets/images/value-producto.jpg" alt="Ingredientes frescos y materia prima" loading="lazy">
+              <img data-cms-img="culture.img01" data-cms-label="Imagen" src="./assets/images/value-producto.jpg" alt="Ingredientes frescos y materia prima" loading="lazy">
             </div>
-            <span class="category-number">01 / PRODUCTO</span>
-            <h3>Respeto por el producto</h3>
-            <p>
+            <span data-cms="culture.03" data-cms-label="Etiqueta numerada" class="category-number">01 / PRODUCTO</span>
+            <h3 data-cms="culture.04" data-cms-label="Título">Respeto por el producto</h3>
+            <p data-cms="culture.05" data-cms-label="Texto">
               Conoce la materia prima, comprende su valor y aprende a
               tratarla con sensibilidad, precisión y respeto.
             </p>
           </article>
 
-          <article class="formation-value">
+          <article data-cms-block="Valor 2" class="formation-value">
             <div class="formation-value-image">
-              <img src="./assets/images/value-excelencia.jpg" alt="Emplatado preciso de alta cocina" loading="lazy">
+              <img data-cms-img="culture.img02" data-cms-label="Imagen" src="./assets/images/value-excelencia.jpg" alt="Emplatado preciso de alta cocina" loading="lazy">
             </div>
-            <span class="category-number">02 / EXCELENCIA</span>
-            <h3>Exigencia y excelencia</h3>
-            <p>
+            <span data-cms="culture.06" data-cms-label="Etiqueta numerada" class="category-number">02 / EXCELENCIA</span>
+            <h3 data-cms="culture.07" data-cms-label="Título">Exigencia y excelencia</h3>
+            <p data-cms="culture.08" data-cms-label="Texto">
               Cuida cada detalle, trabaja con rigor y busca mejorar cada
               día. La excelencia se construye con esfuerzo, disciplina
               y voluntad de superación.
             </p>
           </article>
 
-          <article class="formation-value">
+          <article data-cms-block="Valor 3" class="formation-value">
             <div class="formation-value-image">
-              <img src="./assets/images/value-innovacion.jpg" alt="Experimentación y creatividad gastronómica"
+              <img data-cms-img="culture.img03" data-cms-label="Imagen" src="./assets/images/value-innovacion.jpg" alt="Experimentación y creatividad gastronómica"
                 loading="lazy">
             </div>
-            <span class="category-number">03 / INNOVACIÓN</span>
-            <h3>Innovación con raíces</h3>
-            <p>
+            <span data-cms="culture.09" data-cms-label="Etiqueta numerada" class="category-number">03 / INNOVACIÓN</span>
+            <h3 data-cms="culture.10" data-cms-label="Título">Innovación con raíces</h3>
+            <p data-cms="culture.11" data-cms-label="Texto">
               Evoluciona desde la técnica, la tradición y el conocimiento
               del oficio. Innova sin perder de vista aquello que da
               sentido a cada creación.
             </p>
           </article>
 
-          <article class="formation-value">
+          <article data-cms-block="Valor 4" class="formation-value">
             <div class="formation-value-image">
-              <img src="./assets/images/value-equipo.jpg" alt="Equipo de profesionales trabajando en cocina"
+              <img data-cms-img="culture.img04" data-cms-label="Imagen" src="./assets/images/value-equipo.jpg" alt="Equipo de profesionales trabajando en cocina"
                 loading="lazy">
             </div>
-            <span class="category-number">04 / EQUIPO</span>
-            <h3>Humildad, liderazgo y trabajo en equipo</h3>
-            <p>
+            <span data-cms="culture.12" data-cms-label="Etiqueta numerada" class="category-number">04 / EQUIPO</span>
+            <h3 data-cms="culture.13" data-cms-label="Título">Humildad, liderazgo y trabajo en equipo</h3>
+            <p data-cms="culture.14" data-cms-label="Texto">
               Aprende de los demás, comparte conocimiento y asume la
               responsabilidad de contribuir al resultado colectivo.
             </p>
           </article>
-          <article class="formation-value">
+          <article data-cms-block="Valor 5" class="formation-value">
             <div class="formation-value-image">
-              <img src="./assets/images/value-disciplina.jpg" alt="Equipo de profesionales trabajando en cocina"
+              <img data-cms-img="culture.img05" data-cms-label="Imagen" src="./assets/images/value-disciplina.jpg" alt="Equipo de profesionales trabajando en cocina"
                 loading="lazy">
             </div>
-            <span class="category-number">05 / DISCIPLINA</span>
-            <h3>Esfuerzo y disciplina</h3>
-            <p>
+            <span data-cms="culture.15" data-cms-label="Etiqueta numerada" class="category-number">05 / DISCIPLINA</span>
+            <h3 data-cms="culture.16" data-cms-label="Título">Esfuerzo y disciplina</h3>
+            <p data-cms="culture.17" data-cms-label="Texto">
               La excelencia se construye día a día. Aprende a trabajar con constancia, afrontar cada reto con
               determinación y superar tus límites a través de la práctica y la dedicación.
             </p>
@@ -543,21 +544,21 @@
 
         <div class="category-grid">
 
-          <a class="category-card" href="#program-browser" data-category="master">
-            <span class="category-number">01 / FORMACIÓN AVANZADA</span>
-            <span class="category-title">MÁSTERES</span>
+          <a data-cms-block="Selector 1" class="category-card" href="#program-browser" data-category="master">
+            <span data-cms="culture.18" data-cms-label="Etiqueta numerada" class="category-number">01 / FORMACIÓN AVANZADA</span>
+            <span data-cms="culture.19" data-cms-label="Título" class="category-title">MÁSTERES</span>
             <span class="category-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="category-card" href="#program-browser" data-category="grado">
-            <span class="category-number">02 / FORMACIÓN UNIVERSITARIA</span>
-            <span class="category-title">GRADO</span>
+          <a data-cms-block="Selector 2" class="category-card" href="#program-browser" data-category="grado">
+            <span data-cms="culture.20" data-cms-label="Etiqueta numerada" class="category-number">02 / FORMACIÓN UNIVERSITARIA</span>
+            <span data-cms="culture.21" data-cms-label="Título" class="category-title">GRADO</span>
             <span class="category-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="category-card" href="#program-browser" data-category="fp">
-            <span class="category-number">03 / FORMACIÓN PROFESIONAL</span>
-            <span class="category-title">CICLOS FORMATIVOS</span>
+          <a data-cms-block="Selector 3" class="category-card" href="#program-browser" data-category="fp">
+            <span data-cms="culture.22" data-cms-label="Etiqueta numerada" class="category-number">03 / FORMACIÓN PROFESIONAL</span>
+            <span data-cms="culture.23" data-cms-label="Título" class="category-title">CICLOS FORMATIVOS</span>
             <span class="category-arrow" aria-hidden="true">↗</span>
           </a>
 
@@ -577,28 +578,28 @@
       <div class="program-browser" id="program-browser">
 
         <div class="browser-heading">
-          <div class="section-heading">
-            <p class="eyebrow">CATÁLOGO ACADÉMICO</p>
-            <h2 id="catalog-title">Encuentra tu programa</h2>
+          <div data-cms-block="Cabecera" class="section-heading">
+            <p data-cms="catalog.01" data-cms-label="Etiqueta superior" class="eyebrow">CATÁLOGO ACADÉMICO</p>
+            <h2 data-cms="catalog.02" data-cms-label="Título" id="catalog-title">Encuentra tu programa</h2>
           </div>
 
 
         </div>
 
-        <div class="filter-list" id="category-filters" aria-label="Filtrar programas por categoría">
+        <div data-cms-block="Filtros" class="filter-list" id="category-filters" aria-label="Filtrar programas por categoría">
           <label class="search-box">
             <span aria-hidden="true">⌕</span>
             <input id="program-search" type="search" placeholder="Buscar un programa…" aria-label="Buscar programas"
               autocomplete="off">
           </label>
 
-          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button data-cms="catalog.03" data-cms-label="Texto del filtro" class="filter-button active" type="button" data-filter="all" aria-pressed="true">Todos</button>
 
-          <button class="filter-button" type="button" data-filter="master" aria-pressed="false">Máster</button>
+          <button data-cms="catalog.04" data-cms-label="Texto del filtro" class="filter-button" type="button" data-filter="master" aria-pressed="false">Máster</button>
 
-          <button class="filter-button" type="button" data-filter="grado" aria-pressed="false">Grado</button>
+          <button data-cms="catalog.05" data-cms-label="Texto del filtro" class="filter-button" type="button" data-filter="grado" aria-pressed="false">Grado</button>
 
-          <button class="filter-button" type="button" data-filter="fp" aria-pressed="false">Formación
+          <button data-cms="catalog.06" data-cms-label="Texto del filtro" class="filter-button" type="button" data-filter="fp" aria-pressed="false">Formación
             Profesional</button>
 
         </div>
@@ -607,7 +608,7 @@
           <!-- Las tarjetas se generan desde js/data.js -->
         </div>
 
-        <p class="empty-state" id="empty-state" hidden>
+        <p data-cms="catalog.07" data-cms-label="Mensaje sin resultados" class="empty-state" id="empty-state" hidden>
           No se han encontrado programas con esos criterios.
           Prueba con otra búsqueda o categoría.
         </p>
@@ -623,15 +624,15 @@
     <section class="professional-section" id="professional-skills" aria-labelledby="professional-title">
 
       <!-- CABECERA -->
-      <div class="section-heading">
-        <p class="eyebrow">TU TALENTO.TU CAMINO.TU FUTURO.</p>
+      <div data-cms-block="Cabecera" class="section-heading">
+        <p data-cms="careers.01" data-cms-label="Etiqueta superior" class="eyebrow">TU TALENTO.TU CAMINO.TU FUTURO.</p>
 
-        <h2 id="professional-title">
+        <h2 data-cms="careers.02" data-cms-label="Título" id="professional-title">
 
           CARRERAS PROFESIONALES
         </h2>
 
-        <p>
+        <p data-cms="careers.03" data-cms-label="Texto">
           El departamento de <strong>Carreras Profesionales</strong>
           pone a disposición del alumno herramientas, recursos y orientación especializada para potenciar su perfil,
           reforzar su candidatura y ampliar sus oportunidades de desarrollo profesional.
@@ -642,22 +643,22 @@
       <div class="professional-grid">
 
         <!-- 01. INICIO DE CARRERA -->
-        <article class="professional-card" data-dialog-target="career-start-dialog" tabindex="0" role="button"
+        <article data-cms-block="Tarjeta 1" class="professional-card" data-dialog-target="career-start-dialog" tabindex="0" role="button"
           aria-haspopup="dialog" aria-controls="career-start-dialog">
 
-          <span class="category-number">01.</span>
+          <span data-cms="careers.04" data-cms-label="Etiqueta numerada" class="category-number">01.</span>
 
           <div class="professional-card-content">
-            <h3>INICIO DE CARRERA</h3>
+            <h3 data-cms="careers.05" data-cms-label="Título">INICIO DE CARRERA</h3>
 
-            <p>
+            <p data-cms="careers.06" data-cms-label="Texto">
               Construye tu futuro profesional desde la base.
               Prepárate para dar tus primeros pasos y mostrar
               tu talento en la industria gastronómica.
 
             </p>
 
-            <span class="text-link">
+            <span data-cms="careers.07" data-cms-label="Texto del enlace" class="text-link">
               Descubre cómo te acompañamos
               <span aria-hidden="true">↗</span>
             </span>
@@ -665,19 +666,19 @@
         </article>
 
         <!-- 02. ESPECIALIZACIÓN Y EVOLUCIÓN -->
-        <article class="professional-card" data-dialog-target="career-evolution-dialog" tabindex="0" role="button"
+        <article data-cms-block="Tarjeta 2" class="professional-card" data-dialog-target="career-evolution-dialog" tabindex="0" role="button"
           aria-haspopup="dialog" aria-controls="career-evolution-dialog">
 
-          <span class="category-number">02.</span>
+          <span data-cms="careers.08" data-cms-label="Etiqueta numerada" class="category-number">02.</span>
 
           <div class="professional-card-content">
-            <h3>ESPECIALIZACIÓN Y EVOLUCIÓN</h3>
+            <h3 data-cms="careers.09" data-cms-label="Título">ESPECIALIZACIÓN Y EVOLUCIÓN</h3>
 
-            <p>
+            <p data-cms="careers.10" data-cms-label="Texto">
               Profesionales que buscan un máster para reforzar su criterio, su técnica y su proyección profesional.
             </p>
 
-            <span class="text-link">
+            <span data-cms="careers.11" data-cms-label="Texto del enlace" class="text-link">
               Descubre cómo evolucionar
               <span aria-hidden="true">↗</span>
             </span>
@@ -685,22 +686,22 @@
         </article>
 
         <!-- 03. EMPRENDIMIENTO -->
-        <article class="professional-card" data-dialog-target="career-entrepreneurship-dialog" tabindex="0"
+        <article data-cms-block="Tarjeta 3" class="professional-card" data-dialog-target="career-entrepreneurship-dialog" tabindex="0"
           role="button" aria-haspopup="dialog" aria-controls="career-entrepreneurship-dialog">
 
-          <span class="category-number">03.</span>
+          <span data-cms="careers.12" data-cms-label="Etiqueta numerada" class="category-number">03.</span>
 
           <div class="professional-card-content">
-            <h3>EMPRENDIMIENTO</h3>
+            <h3 data-cms="careers.13" data-cms-label="Título">EMPRENDIMIENTO</h3>
 
-            <p>
+            <p data-cms="careers.14" data-cms-label="Texto">
               Convierte tus ideas en proyectos con identidad propia
               y desarrolla una visión de negocio para impulsar
               nuevas iniciativas gastronómicas.
 
             </p>
 
-            <span class="text-link">
+            <span data-cms="careers.15" data-cms-label="Texto del enlace" class="text-link">
               Descubre cómo emprender
               <span aria-hidden="true">↗</span>
             </span>
@@ -710,13 +711,13 @@
       </div>
 
       <!-- CTA INFERIOR -->
-      <div class="professional-cta">
-        <p>
+      <div data-cms-block="Llamada final" class="professional-cta">
+        <p data-cms="careers.16" data-cms-label="Texto">
           Tu futuro no sigue un único camino.
           Te ayudamos a encontrar el tuyo.
         </p>
 
-        <a class="button button-primary" href="#experience">
+        <a data-cms="careers.17" data-cms-label="Texto del botón" class="button button-primary" href="#experience">
           Vive la Experiencia
           <span aria-hidden="true">↗</span>
         </a>
@@ -732,40 +733,40 @@
     <dialog class="institution-dialog career-dialog" id="career-start-dialog" aria-labelledby="career-start-title">
 
       <div class="institution-dialog-header">
-        <p class="eyebrow">CARRERAS PROFESIONALES</p>
+        <p data-cms="careerStart.01" data-cms-label="Etiqueta superior" class="eyebrow">CARRERAS PROFESIONALES</p>
 
         <button class="institution-dialog-close career-dialog-close" type="button" aria-label="Cerrar ventana">
           ×
         </button>
       </div>
       <div class="career-dialog-image">
-        <img src="./assets/images/carrera-inicio.jpg"
+        <img data-cms-img="careerStart.img01" data-cms-label="Imagen" src="./assets/images/carrera-inicio.jpg"
           alt="Estudiante de gastronomía desarrollando sus habilidades profesionales" loading="lazy">
       </div>
       <div class="institution-dialog-content">
 
-        <section class="career-dialog-section">
+        <section data-cms-block="Contenido" class="career-dialog-section">
 
-          <p class="eyebrow">01 / INICIO DE CARRERA</p>
+          <p data-cms="careerStart.02" data-cms-label="Etiqueta superior" class="eyebrow">01 / INICIO DE CARRERA</p>
 
-          <h2 id="career-start-title">
+          <h2 data-cms="careerStart.03" data-cms-label="Título" id="career-start-title">
             Para jóvenes que buscan una FP o un Grado para <em>convertir su vocación en una profesión.</em>
           </h2>
 
-          <p class="career-dialog-intro">
+          <p data-cms="careerStart.04" data-cms-label="Texto" class="career-dialog-intro">
             Da tus primeros pasos en la industria gastronómica
             con herramientas para identificar tus oportunidades,
             comunicar tu talento y prepararte para acceder
             al mercado laboral.
           </p>
 
-          <div class="career-dialog-block">
-            <h3>Servicios de Carreras Profesionales</h3>
+          <div data-cms-block="Servicios" class="career-dialog-block">
+            <h3 data-cms="careerStart.05" data-cms-label="Título">Servicios de Carreras Profesionales</h3>
             <ul>
-              <li>Prácticas curriculares.</li>
-              <li>Preparación del CV y de entrevistas.</li>
-              <li>Orientación sobre las expectativas del mundo laboral.</li>
-              <li>Apoyo a la conversion de practicas en inserción laboral.</li>
+              <li data-cms="careerStart.06" data-cms-label="Elemento de lista">Prácticas curriculares.</li>
+              <li data-cms="careerStart.07" data-cms-label="Elemento de lista">Preparación del CV y de entrevistas.</li>
+              <li data-cms="careerStart.08" data-cms-label="Elemento de lista">Orientación sobre las expectativas del mundo laboral.</li>
+              <li data-cms="careerStart.09" data-cms-label="Elemento de lista">Apoyo a la conversion de practicas en inserción laboral.</li>
             </ul>
           </div>
         </section>
@@ -782,42 +783,42 @@
       aria-labelledby="career-evolution-title">
 
       <div class="institution-dialog-header">
-        <p class="eyebrow">CARRERAS PROFESIONALES</p>
+        <p data-cms="careerEvolution.01" data-cms-label="Etiqueta superior" class="eyebrow">CARRERAS PROFESIONALES</p>
 
         <button class="institution-dialog-close career-dialog-close" type="button" aria-label="Cerrar ventana">
           ×
         </button>
       </div>
       <div class="career-dialog-image">
-        <img src="./assets/images/carrera-especializacion.jpg"
+        <img data-cms-img="careerEvolution.img01" data-cms-label="Imagen" src="./assets/images/carrera-especializacion.jpg"
           alt="Profesional de la gastronomía trabajando en una cocina de alta gama" loading="lazy">
       </div>
       <div class="institution-dialog-content">
 
-        <section class="career-dialog-section">
+        <section data-cms-block="Contenido" class="career-dialog-section">
 
-          <p class="eyebrow">02 / ESPECIALIZACIÓN Y EVOLUCIÓN</p>
+          <p data-cms="careerEvolution.02" data-cms-label="Etiqueta superior" class="eyebrow">02 / ESPECIALIZACIÓN Y EVOLUCIÓN</p>
 
-          <h2 id="career-evolution-title">
+          <h2 data-cms="careerEvolution.03" data-cms-label="Título" id="career-evolution-title">
             Para profesionales que buscan un máster con el que <em>reforzar su criterio, su técnica y su proyección
               profesional.</em>
           </h2>
 
-          <p class="career-dialog-intro">
+          <p data-cms="careerEvolution.04" data-cms-label="Texto" class="career-dialog-intro">
             Si ya formas parte del sector, es el momento de
             seguir creciendo. Identifica nuevas posibilidades
             profesionales y desarrolla las competencias necesarias
             para afrontar nuevos retos.
           </p>
 
-          <div class="career-dialog-block">
-            <h3>Servicios de Carreras Profesionales</h3>
+          <div data-cms-block="Servicios" class="career-dialog-block">
+            <h3 data-cms="careerEvolution.05" data-cms-label="Título">Servicios de Carreras Profesionales</h3>
             <ul>
-              <li>Mejora del CV y preparación de entrevistas para un mejor nivel de inserción laboral.</li>
-              <li>Talleres de habilidades interpersonales (soft skills) para RR. HH.</li>
-              <li>Orientación para realizar prácticas extracurriculares en restaurantes de alto nivel y experiencia europea.</li>
-              <li>Talleres de varios tipos como inglés sectorial.</li>
-              <li>Complementos formativos para el desarrollo de competencias en gestión - Curso IA & Complementos Competenciales</li>
+              <li data-cms="careerEvolution.06" data-cms-label="Elemento de lista">Mejora del CV y preparación de entrevistas para un mejor nivel de inserción laboral.</li>
+              <li data-cms="careerEvolution.07" data-cms-label="Elemento de lista">Talleres de habilidades interpersonales (soft skills) para RR. HH.</li>
+              <li data-cms="careerEvolution.08" data-cms-label="Elemento de lista">Orientación para realizar prácticas extracurriculares en restaurantes de alto nivel y experiencia europea.</li>
+              <li data-cms="careerEvolution.09" data-cms-label="Elemento de lista">Talleres de varios tipos como inglés sectorial.</li>
+              <li data-cms="careerEvolution.10" data-cms-label="Elemento de lista">Complementos formativos para el desarrollo de competencias en gestión - Curso IA & Complementos Competenciales</li>
             </ul>
           </div>
         </section>
@@ -834,38 +835,38 @@
       aria-labelledby="career-entrepreneurship-title">
 
       <div class="institution-dialog-header">
-        <p class="eyebrow">CARRERAS PROFESIONALES</p>
+        <p data-cms="careerEntrepreneurship.01" data-cms-label="Etiqueta superior" class="eyebrow">CARRERAS PROFESIONALES</p>
 
         <button class="institution-dialog-close career-dialog-close" type="button" aria-label="Cerrar ventana">
           ×
         </button>
       </div>
       <div class="career-dialog-image">
-        <img src="./assets/images/carrera-emprendimiento.jpg"
+        <img data-cms-img="careerEntrepreneurship.img01" data-cms-label="Imagen" src="./assets/images/carrera-emprendimiento.jpg"
           alt="Profesional de la gastronomía trabajando en una cocina de alta gama" loading="lazy">
       </div>
       <div class="institution-dialog-content">
 
-        <section class="career-dialog-section">
+        <section data-cms-block="Contenido" class="career-dialog-section">
 
-          <p class="eyebrow">03 / EMPRENDIMIENTO</p>
+          <p data-cms="careerEntrepreneurship.02" data-cms-label="Etiqueta superior" class="eyebrow">03 / EMPRENDIMIENTO</p>
 
-          <h2 id="career-entrepreneurship-title">
+          <h2 data-cms="careerEntrepreneurship.03" data-cms-label="Título" id="career-entrepreneurship-title">
             Para personas que quieren <em>crear, lanzar o hacer crecer un proyecto gastronómico.</em>
           </h2>
 
-          <p class="career-dialog-intro">
+          <p data-cms="careerEntrepreneurship.04" data-cms-label="Texto" class="career-dialog-intro">
             La gastronomía también es un espacio para innovar,
             crear conceptos y desarrollar negocios propios.
             Convierte tu visión en un proyecto con personalidad
             y una propuesta de valor diferencial.
           </p>
 
-          <div class="career-dialog-block">
-            <h3>Servicios de Carreras Profesionales</h3>
+          <div data-cms-block="Servicios" class="career-dialog-block">
+            <h3 data-cms="careerEntrepreneurship.05" data-cms-label="Título">Servicios de Carreras Profesionales</h3>
             <ul>
-              <li>Workshop Online donde podrás vivir la experiencia de disear un Producto Mínimo Viable (MVP)</li>
-              <li>Talleres tipo: Desarrollo de la marca personal para reforzar la visibilidad y la credibilidad profesional.</li>
+              <li data-cms="careerEntrepreneurship.06" data-cms-label="Elemento de lista">Workshop Online donde podrás vivir la experiencia de disear un Producto Mínimo Viable (MVP)</li>
+              <li data-cms="careerEntrepreneurship.07" data-cms-label="Elemento de lista">Talleres tipo: Desarrollo de la marca personal para reforzar la visibilidad y la credibilidad profesional.</li>
             </ul>
           </div>
         </section>
@@ -883,15 +884,15 @@
         <!-- IZQUIERDA: BARCELONA COMO DESTINO GASTRONÓMICO -->
         <div class="experience-left">
 
-          <div class="experience-heading">
-            <p class="eyebrow">BARCELONA · GASTRONOMÍA · CULTURA</p>
+          <div data-cms-block="Cabecera" class="experience-heading">
+            <p data-cms="experience.01" data-cms-label="Etiqueta superior" class="eyebrow">BARCELONA · GASTRONOMÍA · CULTURA</p>
 
-            <h2 id="experience-title">
+            <h2 data-cms="experience.02" data-cms-label="Título" id="experience-title">
               Estudia gastronomía
               <em>en una ciudad extraordinaria.</em>
             </h2>
 
-            <p class="experience-intro">
+            <p data-cms="experience.03" data-cms-label="Texto" class="experience-intro">
               Barcelona es mucho más que el lugar donde estudiar.
               Es una ciudad donde la tradición culinaria, la creatividad
               y la innovación conviven con una industria gastronómica
@@ -901,30 +902,30 @@
 
           <div class="experience-grid">
 
-            <article class="experience-card">
-              <span class="category-number">01 / CULTURA CULINARIA</span>
-              <h3>BARCELONA, UN ESCENARIO GASTRONÓMICO INTERNACIONAL</h3>
-              <p>
+            <article data-cms-block="Tarjeta 1" class="experience-card">
+              <span data-cms="experience.04" data-cms-label="Etiqueta numerada" class="category-number">01 / CULTURA CULINARIA</span>
+              <h3 data-cms="experience.05" data-cms-label="Título">BARCELONA, UN ESCENARIO GASTRONÓMICO INTERNACIONAL</h3>
+              <p data-cms="experience.06" data-cms-label="Texto">
                 Barcelona cuenta con 27 restaurantes reconocidos por la Guía Michelin en 2026 y recibe alrededor de 16
                 millones de turistas al año. Un referente donde conviven la vanguardia, la tradición mediterránea y las
                 tendencias gastronómicas internacionales.
               </p>
             </article>
 
-            <article class="experience-card">
-              <span class="category-number">02 / INDUSTRIA</span>
-              <h3>CONECTADOS CON LA REALIDAD DEL SECTOR</h3>
-              <p>
+            <article data-cms-block="Tarjeta 2" class="experience-card">
+              <span data-cms="experience.07" data-cms-label="Etiqueta numerada" class="category-number">02 / INDUSTRIA</span>
+              <h3 data-cms="experience.08" data-cms-label="Título">CONECTADOS CON LA REALIDAD DEL SECTOR</h3>
+              <p data-cms="experience.09" data-cms-label="Texto">
                 Cataluña cuenta con un ecosistema agroalimentario que genera cerca de 58.000 millones de euros y emplea
                 a más de 177.000 personas. Un sector que conecta restauración, hotelería, industria, distribución e
                 innovación, con múltiples oportunidades profesionales y de emprendimiento.
               </p>
             </article>
 
-            <article class="experience-card">
-              <span class="category-number">03 / ESTILO DE VIDA</span>
-              <h3>LA GASTRONOMÍA SE APRENDE VIVIÉNDOLA</h3>
-              <p>
+            <article data-cms-block="Tarjeta 3" class="experience-card">
+              <span data-cms="experience.10" data-cms-label="Etiqueta numerada" class="category-number">03 / ESTILO DE VIDA</span>
+              <h3 data-cms="experience.11" data-cms-label="Título">LA GASTRONOMÍA SE APRENDE VIVIÉNDOLA</h3>
+              <p data-cms="experience.12" data-cms-label="Texto">
                 Barcelona ofrece un ecosistema gastronómico multicultural e internacional, donde conviven cocinas,
                 culturas y tendencias de todo el mundo. A esta experiencia se suma nuestra sede de más de 4.000 m²,
                 con cocinas profesionales, obradores especializados y aulas sensoriales para aprender desde la práctica
@@ -936,10 +937,10 @@
         </div>
 
         <!-- DERECHA: VÍDEO + INSTALACIONES -->
-        <div class="experience-content">
+        <div data-cms-block="Vídeo y botones" class="experience-content">
 
           <div class="experience-video">
-            <iframe src="https://www.youtube-nocookie.com/embed/38y9gyZMNA0"
+            <iframe data-cms-src="experience.video" src="https://www.youtube-nocookie.com/embed/38y9gyZMNA0"
               title="Descubre Barcelona y la experiencia de Martín Berasategui Culinary Hub" loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -947,16 +948,16 @@
             </iframe>
           </div>
 
-          <p class="experience-video-caption">
+          <p data-cms="experience.13" data-cms-label="Texto" class="experience-video-caption">
             Fórmate en Martín Berasategui Culinary Hub y descubre todo
             lo que Barcelona puede aportar a tu futuro gastronómico.
           </p>
           <div class="experience-buttons-container">
-            <a class="button-secondary" href="https://storage.net-fs.com/hosting/7410718/0/" target="_blank"
+            <a data-cms-href="experience.link01" data-cms="experience.14" data-cms-label="Texto del botón" class="button-secondary" href="https://storage.net-fs.com/hosting/7410718/0/" target="_blank"
               rel="noopener noreferrer">
               Ver Instalaciones <span aria-hidden="true">↗</span>
             </a>
-            <a class="button-secondary" href="#admissions">
+            <a data-cms="experience.15" data-cms-label="Texto del botón" class="button-secondary" href="#admissions">
               Proceso de Admisión
               <span aria-hidden="true">↗</span>
             </a>
@@ -975,11 +976,11 @@
     <section class="admissions-section" id="admissions" aria-labelledby="admissions-title">
 
       <!-- CABECERA -->
-      <div class="admissions-header">
+      <div data-cms-block="Cabecera" class="admissions-header">
 
-        <p class="eyebrow">PROCESO DE ADMISIÓN</p>
+        <p data-cms="admissions.01" data-cms-label="Etiqueta superior" class="eyebrow">PROCESO DE ADMISIÓN</p>
 
-        <h2 id="admissions-title">
+        <h2 data-cms="admissions.02" data-cms-label="Título" id="admissions-title">
           Tu próximo paso
           <em>empieza aquí.</em>
         </h2>
@@ -990,11 +991,11 @@
       <div class="admissions-grid">
 
         <!-- 01. PROCESO -->
-        <article class="admissions-column">
+        <article data-cms-block="Columna 1" class="admissions-column">
 
           <div class="admissions-column-header">
-            <h3>Proceso de admisión</h3>
-            <p>Te acompañamos paso a paso durante todo el proceso.</p>
+            <h3 data-cms="admissions.03" data-cms-label="Título">Proceso de admisión</h3>
+            <p data-cms="admissions.04" data-cms-label="Texto">Te acompañamos paso a paso durante todo el proceso.</p>
           </div>
 
           <div class="admissions-steps admissions-dynamic-content" id="admissions-steps-content">
@@ -1004,11 +1005,11 @@
 
 
         <!-- 02. REQUISITOS -->
-        <article class="admissions-column">
+        <article data-cms-block="Columna 2" class="admissions-column">
 
           <div class="admissions-column-header">
-            <h3>Requisitos de acceso</h3>
-            <p>Conoce las condiciones académicas necesarias para acceder al programa.</p>
+            <h3 data-cms="admissions.05" data-cms-label="Título">Requisitos de acceso</h3>
+            <p data-cms="admissions.06" data-cms-label="Texto">Conoce las condiciones académicas necesarias para acceder al programa.</p>
           </div>
 
           <div class="admissions-dynamic-content" id="admissions-access-content">
@@ -1018,11 +1019,11 @@
 
 
         <!-- 03. DOCUMENTACIÓN -->
-        <article class="admissions-column">
+        <article data-cms-block="Columna 3" class="admissions-column">
 
           <div class="admissions-column-header">
-            <h3>Documentación necesaria</h3>
-            <p>Prepara los documentos necesarios para completar tu solicitud.</p>
+            <h3 data-cms="admissions.07" data-cms-label="Título">Documentación necesaria</h3>
+            <p data-cms="admissions.08" data-cms-label="Texto">Prepara los documentos necesarios para completar tu solicitud.</p>
           </div>
 
           <div class="admissions-dynamic-content" id="admissions-documents-content">
@@ -1041,14 +1042,14 @@
 
   <footer class="site-footer">
     <a class="footer-brand" href="#home" aria-label="Volver al inicio">
-      <img src="./assets/logos/mbch-logo.svg" alt="Martín Berasategui Culinary Hub" class="footer-logo">
+      <img data-cms-img="footer.img01" data-cms-label="Logotipo" src="./assets/logos/mbch-logo.svg" alt="Martín Berasategui Culinary Hub" class="footer-logo">
     </a>
 
-    <span class="footer-name">
+    <span data-cms="footer.01" data-cms-label="Nombre" class="footer-name">
       MARTÍN BERASATEGUI CULINARY HUB
     </span>
 
-    <span class="footer-tagline">
+    <span data-cms="footer.02" data-cms-label="Lema" class="footer-tagline">
       EXCELENCIA · FORMACIÓN · FUTURO
     </span>
   </footer>

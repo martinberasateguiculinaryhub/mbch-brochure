@@ -272,42 +272,52 @@ export const admissionsContent = {
       "Aprobación de plaza",
       "Matriculación"
     ],
+    // "columns": cada grupo se pinta como columna (Grado Medio / Grado Superior)
+    accessLayout: "columns",
+    wrapLists: true,
     access: [
-      `
-  <div class="fp-access-grid">
-
-    <div class="fp-access-column">
-      <h4>GRADO MEDIO - <strong>Cocina y Gastronomía</strong></h4>
-      <ul>
-        <li>Título de Graduado en Educación Secundaria Obligatoria (ESO) o equivalente.</li>
-        <li>Otras vías de acceso previstas en la normativa vigente de Formación Profesional.</li>
-      </ul>
-    </div>
-
-    <div class="fp-access-column">
-      <h4>GRADO SUPERIOR - <strong>Dirección de Cocina</strong></h4>
-      <ul>
-        <li>Título de Bachillerato.</li>
-        <li>Título de Técnico de Formación Profesional.</li>
-        <li>Titulación equivalente o acceso mediante otras vías contempladas en la normativa vigente.</li>
-      </ul>
-    </div>
-
-  </div>
-  `
+      {
+        title: "GRADO MEDIO - <strong>Cocina y Gastronomía</strong>",
+        items: [
+          "Título de Graduado en Educación Secundaria Obligatoria (ESO) o equivalente.",
+          "Otras vías de acceso previstas en la normativa vigente de Formación Profesional."
+        ]
+      },
+      {
+        title: "GRADO SUPERIOR - <strong>Dirección de Cocina</strong>",
+        items: [
+          "Título de Bachillerato.",
+          "Título de Técnico de Formación Profesional.",
+          "Titulación equivalente o acceso mediante otras vías contempladas en la normativa vigente."
+        ]
+      }
     ],
 
     documents: [
-      `
-      <ul>
-  <li>DNI, NIE o pasaporte en vigor.</li>
-  <li>Título de ESO, para acceso a Grado Medio.</li>
-  <li>Título de Bachillerato o de Técnico de Formación Profesional, para acceso a Grado Superior.</li>
-  <li>Certificado académico de estudios, cuando corresponda.</li>
-  <li>Acreditación de haber superado la prueba de acceso, si se utiliza esta vía.</li>
-  <li>Para estudios extranjeros: documentación de homologación o convalidación correspondiente.</li>
-</ul>
-`
-    ],
+      "DNI, NIE o pasaporte en vigor.",
+      "Título de ESO, para acceso a Grado Medio.",
+      "Título de Bachillerato o de Técnico de Formación Profesional, para acceso a Grado Superior.",
+      "Certificado académico de estudios, cuando corresponda.",
+      "Acreditación de haber superado la prueba de acceso, si se utiliza esta vía.",
+      "Para estudios extranjeros: documentación de homologación o convalidación correspondiente."
+    ]
   }
 };
+
+/* ---------------------------------------------------------
+   Ajustes del panel (data/content.json)
+   Sustituye, categoría a categoría, los diplomas y los textos de
+   admisión por los guardados desde admin/. Se modifica el objeto
+   en su sitio: degrees.js y admissions.js lo leen al abrirse.
+   --------------------------------------------------------- */
+export function applyDataOverrides({ degrees, admissions } = {}) {
+  for (const [target, source] of [[degreesContent, degrees], [admissionsContent, admissions]]) {
+    if (!source || typeof source !== "object") continue;
+
+    for (const [category, value] of Object.entries(source)) {
+      if (target[category] && value && typeof value === "object") {
+        target[category] = { ...target[category], ...value };
+      }
+    }
+  }
+}

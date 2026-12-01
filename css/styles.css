@@ -181,7 +181,7 @@ section[id] {
 
 .section-heading h2 {
   margin-bottom: 24px;
-  font-size: 4rem;
+  font-size: var(--font-size-5xl);
   font-weight: var(--font-weight-extrabold);
   line-height: 1.02;
 }
@@ -202,9 +202,9 @@ section[id] {
 
 .button,
 .button-secondary {
-  gap: 28px;
-  min-height: 54px;
-  padding: 24px 40px;
+  gap: 22px;
+  min-height: 46px;
+  padding: 18px 32px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-xl);
@@ -226,7 +226,7 @@ section[id] {
 }
 
 .button span {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   transition: transform var(--transition-base);
 }
 
@@ -326,8 +326,8 @@ section[id] {
   display: block;
   width: auto;
   height: auto;
-  max-height: 70px;
-  max-width: 220px;
+  max-height: 58px;
+  max-width: 190px;
   object-fit: contain;
 }
 
@@ -335,7 +335,7 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 42px;
+  gap: 34px;
 }
 
 .nav-link {
@@ -408,9 +408,9 @@ section[id] {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: max(620px, calc(100svh - var(--header-height)));
+  min-height: max(520px, calc(92svh - var(--header-height)));
   height: auto;
-  padding: 100px 64px 96px;
+  padding: clamp(64px, 6vw, 88px) var(--section-pad-x) var(--section-pad-bottom);
   overflow: hidden;
   isolation: isolate;
   background: var(--color-bg-dark);
@@ -420,7 +420,7 @@ section[id] {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background-image: url("../assets/images/hero-culinary.jpg");
+  background-image: var(--cms-hero-image, url("../assets/images/hero-culinary.jpg"));
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -429,16 +429,16 @@ section[id] {
 }
 
 .hero-content {
-  width: min(100%, 900px);
+  width: min(100%, 820px);
   animation: content-reveal 0.8s 0.1s ease both;
 }
 
 .hero-content .eyebrow {
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .hero h1 {
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   font-size: var(--font-size-display);
   font-weight: var(--font-weight-extrabold);
   line-height: 1.1;
@@ -449,7 +449,7 @@ section[id] {
 }
 
 .hero-description {
-  margin-bottom: 34px;
+  margin-bottom: 26px;
   color: var(--color-text-secondary);
   font-size: var(--font-size-xl);
   line-height: 1.8;
@@ -479,7 +479,7 @@ section[id] {
 
 .hero-highlight-value {
   color: var(--color-white);
-  font-size: 2.6rem;
+  font-size: clamp(1.8rem, 2.2vw, 2.2rem);
   font-weight: var(--font-weight-bold);
   line-height: 1.1;
 }
@@ -496,9 +496,9 @@ section[id] {
    ========================================================= */
 
 .institution-section {
-  min-height: 100vh;
+  min-height: var(--section-min-height);
   position: relative;
-  padding: 140px 64px 96px;
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-bg-deep);
   color: var(--color-white);
 }
@@ -554,7 +554,7 @@ section[id] {
 .institution-card-image {
   width: 100%;
   aspect-ratio: 16 / 7;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   overflow: hidden;
   background: var(--color-bg-card);
 }
@@ -576,8 +576,8 @@ section[id] {
 .institution-card>p,
 .institution-card>.text-link {
   margin-top: auto;
-  margin-right: 26px;
-  margin-left: 26px;
+  margin-right: 22px;
+  margin-left: 22px;
 }
 
 .institution-card .category-number {
@@ -614,8 +614,8 @@ section[id] {
    ========================================================= */
 
 .culture-section {
-  min-height: 90svh;
-  padding: 140px 64px 96px;
+  min-height: var(--section-min-height);
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-bg-light);
   color: var(--color-text-dark);
   display: flex;
@@ -704,8 +704,8 @@ section[id] {
 .formation-value .category-number,
 .formation-value h3,
 .formation-value p {
-  margin-left: 28px;
-  margin-right: 28px;
+  margin-left: 24px;
+  margin-right: 24px;
 }
 
 /* --- Selectores de categoría (tarjetas) --- */
@@ -798,10 +798,10 @@ section[id] {
    ========================================================= */
 
 .catalog-section {
-  padding: 140px 64px 96px;
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-bg-light);
   color: var(--color-text-dark);
-  min-height: 100svh;
+  min-height: var(--section-min-height);
 }
 
 .program-browser {
@@ -842,8 +842,8 @@ section[id] {
   align-items: center;
   gap: 12px;
   width: min(100%, 900px);
-  min-height: 48px;
-  padding: 0 15px;
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid rgba(0, 0, 0, 0.2);
   background: transparent;
   transition: border-color var(--transition-fast);
@@ -917,7 +917,7 @@ section[id] {
 .program-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
 }
 
 /* --- Tarjetas de programa --- */
@@ -993,7 +993,7 @@ section[id] {
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  padding: 24px;
+  padding: 20px;
 }
 
 .program-card-area {
@@ -1086,11 +1086,11 @@ section[id] {
 
 .professional-section {
   position: relative;
-  padding: 140px 64px 96px;
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-bg-dark);
   color: var(--color-paper);
   overflow: hidden;
-  min-height: 100vh;
+  min-height: var(--section-min-height);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1104,14 +1104,14 @@ section[id] {
   z-index: -1;
   background:
     linear-gradient(rgba(17, 17, 17, 0.72), rgba(17, 17, 17, 0.88)),
-    url("../assets/images/carreras-profesionales.png");
+    var(--cms-careers-image, url("../assets/images/carreras-profesionales.png"));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .professional-section .section-heading {
-  margin: 0 auto 64px;
+  margin: 0 auto 48px;
   text-align: center;
   width: 70%;
 }
@@ -1134,8 +1134,8 @@ section[id] {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 310px;
-  padding: 32px 26px;
+  min-height: 260px;
+  padding: 26px 22px;
   background: #1B1B1B;
   border: 1px solid rgba(255, 255, 255, 0.09);
   transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
@@ -1208,10 +1208,10 @@ section[id] {
    ========================================================= */
 
 .experience-section {
-  padding: 140px 64px 96px;
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-brand-primary);
   color: var(--color-white);
-  min-height: 100vh;
+  min-height: var(--section-min-height);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1221,7 +1221,7 @@ section[id] {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: 90px;
+  gap: 64px;
 }
 
 .experience-left {
@@ -1258,7 +1258,7 @@ section[id] {
 .experience-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 22px;
 }
 
 .experience-card {
@@ -1278,7 +1278,7 @@ section[id] {
 
 .experience-card h3 {
   margin-bottom: 12px;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: var(--font-weight-semibold);
   line-height: 1.2;
 }
@@ -1286,7 +1286,7 @@ section[id] {
 .experience-card p {
   margin-bottom: 0;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.75;
 }
 
@@ -1317,7 +1317,7 @@ section[id] {
   max-width: none;
   margin-bottom: 28px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   line-height: 1.8;
   width: 100%;
 }
@@ -1380,7 +1380,7 @@ section[id] {
    ========================================================= */
 
 .admissions-section {
-  padding: 140px 64px 96px;
+  padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
   background: var(--color-black);
   color: var(--color-white);
 }
@@ -1395,7 +1395,7 @@ section[id] {
 
 .admissions-header h2 {
   margin: 0 0 24px;
-  font-size: 4.5rem;
+  font-size: var(--font-size-6xl);
   font-weight: var(--font-weight-extrabold);
   line-height: 1;
 }
@@ -1423,7 +1423,7 @@ section[id] {
 
 .admissions-column {
   min-width: 0;
-  padding: 28px;
+  padding: 24px;
   border: 1px solid var(--color-border-ui);
   background: var(--color-bg-elevated);
 }
@@ -1473,8 +1473,8 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   gap: 16px;
   border: 1px solid #555555;
   border-radius: 50%;
@@ -1518,7 +1518,7 @@ section[id] {
 
 .footer-logo {
   display: block;
-  width: 120px;
+  width: 104px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
@@ -1529,7 +1529,7 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 115px;
+  min-height: 100px;
   padding: 28px var(--page-gutter);
   background: var(--color-black);
   color: var(--color-text-secondary);
@@ -1574,8 +1574,8 @@ dialog[open]>* {
 /* --- Popups institucionales (Escuela, Respaldo, Titulaciones, Carreras) --- */
 
 .institution-dialog {
-  width: 1200px;
-  max-height: 85vh;
+  width: min(1080px, 94vw);
+  max-height: 88vh;
   font-size: var(--font-size-xl);
   padding: 0;
   border: 1px solid var(--color-border-ui);
@@ -1600,7 +1600,7 @@ dialog[open]>* {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 32px;
+  padding: 18px 28px;
   background: var(--color-white);
   border-bottom: 1px solid #292929;
 }
@@ -1639,7 +1639,7 @@ dialog[open]>* {
 }
 
 .institution-dialog-content {
-  padding: 64px;
+  padding: clamp(24px, 3.6vw, 52px);
 }
 
 .institution-dialog-content h2 {
@@ -1731,7 +1731,7 @@ dialog[open]>* {
 .timeline-brand img {
   display: block;
   max-width: 100%;
-  max-height: 76px;
+  max-height: 64px;
   width: auto;
   object-fit: contain;
 }
@@ -1766,7 +1766,7 @@ dialog[open]>* {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 128px;
+  height: 104px;
   margin: 28px 0 64px 0px;
 }
 
@@ -1865,8 +1865,8 @@ dialog[open]>* {
 .degree-preview-image {
   display: grid;
   place-items: center;
-  min-height: 260px;
-  padding: 32px;
+  min-height: 220px;
+  padding: 24px;
   background: #1a1a1a;
 }
 
@@ -1991,7 +1991,7 @@ dialog[open]>* {
 /* --- Contenedor, fondo y botón de cierre --- */
 
 #program-dialog {
-  width: 1200px;
+  width: min(1080px, 94vw);
   max-height: 100vh;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-ui);
@@ -2110,7 +2110,7 @@ dialog[open]>* {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 390px;
+  max-height: 320px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
@@ -2119,7 +2119,7 @@ dialog[open]>* {
 }
 
 #program-dialog .program-detail-header {
-  padding: 30px 40px 24px;
+  padding: 26px 34px 20px;
   background: var(--color-white);
   color: var(--color-ink);
 }
@@ -2153,7 +2153,7 @@ dialog[open]>* {
   max-width: 100%;
   margin: 0;
   color: var(--color-ink);
-  font-size: 44px;
+  font-size: 38px;
   font-weight: var(--font-weight-bold);
   line-height: 1.12;
   overflow-wrap: break-word;
@@ -2170,7 +2170,7 @@ dialog[open]>* {
 #program-dialog .program-detail-meta {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 40px;
+  margin: 0 34px;
   padding: 0;
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
@@ -2213,7 +2213,7 @@ dialog[open]>* {
 }
 
 #program-dialog .program-detail-section {
-  padding: 28px 40px;
+  padding: 24px 34px;
   border-bottom: 1px solid var(--color-line);
   background: var(--color-white);
   margin: 0;
@@ -2232,7 +2232,7 @@ dialog[open]>* {
 #program-dialog .program-detail-section h3 {
   margin: 0 0 16px;
   color: var(--color-ink);
-  font-size: 23px;
+  font-size: 21px;
   font-weight: var(--font-weight-bold);
   line-height: 1.3;
 }
@@ -2277,7 +2277,7 @@ dialog[open]>* {
   justify-content: space-between;
   gap: 24px;
   margin: 0;
-  padding: 26px 40px;
+  padding: 22px 34px;
   background: var(--color-paper);
   color: var(--color-ink);
 }
@@ -2421,4 +2421,11 @@ dialog[open]>* {
   .admissions-dynamic-content {
     min-height: 120px;
   }
+}
+
+/* Evita el parpadeo del texto por defecto mientras se cargan los ajustes del panel
+   (la clase se pone en <head> y la quita js/content.js; tope de 2,5 s). */
+html.cms-pending [data-cms],
+html.cms-pending [data-cms-img] {
+  visibility: hidden;
 }

@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Gestor de programas · Martín Berasategui Culinary Hub</title>
+  <title>Gestor de contenidos · Martín Berasategui Culinary Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,13 @@
   <header class="topbar">
     <div class="topbar-title">
       <strong>MBCH</strong>
-      <span>Gestor de programas</span>
+      <span>Gestor de contenidos</span>
     </div>
+
+    <nav class="tabs" role="tablist" aria-label="Contenido a editar">
+      <button class="tab is-active" id="tab-programs" role="tab" aria-selected="true" aria-controls="view-programs" type="button">Programas</button>
+      <button class="tab" id="tab-site" role="tab" aria-selected="false" aria-controls="view-site" type="button">Textos y bloques</button>
+    </nav>
 
     <div class="status" id="status" role="status" aria-live="polite">
       <span class="status-dot" aria-hidden="true"></span>
@@ -49,7 +54,7 @@
   <!-- ======================================
        LISTA + EDITOR
   ======================================= -->
-  <main class="layout">
+  <main class="layout" id="view-programs" role="tabpanel" aria-labelledby="tab-programs">
 
     <aside class="sidebar" aria-label="Programas">
       <div class="sidebar-tools">
@@ -260,6 +265,20 @@
 
       </form>
     </section>
+  </main>
+
+  <!-- ======================================
+       TEXTOS Y BLOQUES DE LA WEB
+  ======================================= -->
+  <main class="layout" id="view-site" role="tabpanel" aria-labelledby="tab-site" hidden>
+    <aside class="sidebar" aria-label="Secciones de la web">
+      <div class="sidebar-tools">
+        <p class="sidebar-count">Elige una sección para editar sus textos, imágenes y enlaces.</p>
+      </div>
+      <ul class="program-list" id="site-nav"></ul>
+    </aside>
+
+    <section class="editor site-editor" id="site-editor" aria-label="Editor de textos y bloques"></section>
   </main>
 
   <!-- Selector de archivos compartido para las subidas -->

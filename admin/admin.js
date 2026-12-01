@@ -1,6 +1,7 @@
 /* =========================================================
    MBCH · Gestor de programas
-   Lógica del panel: lista, editor, borradores, importación/exportación
+   Lógica del panel: programas, textos y bloques de la web, borradores,
+   importación/exportación
    y publicación en GitHub.
 
    Flujo: se carga data/programs.json → se edita en memoria (con borrador
@@ -19,6 +20,7 @@ import {
   validateProgram
 } from "./schema.js";
 import * as github from "./github.js";
+import * as site from "./site-content.js";
 
 const DATA_PATH = "data/programs.json";
 const IMAGE_DIR = "assets/images/programs";
@@ -74,6 +76,12 @@ const els = {
   importPicker: $("#import-picker"),
   btnPublish: $("#btn-publish"),
   btnGithub: $("#btn-github"),
+  tabPrograms: $("#tab-programs"),
+  tabSite: $("#tab-site"),
+  viewPrograms: $("#view-programs"),
+  viewSite: $("#view-site"),
+  siteNav: $("#site-nav"),
+  siteEditor: $("#site-editor"),
   toast: $("#toast")
 };
 
@@ -175,6 +183,37 @@ async function loadFromPublished() {
   setPrograms(list, { baselineText: serialize(list), sha, source });
 }
 
+async function fetchPublishedContent() {
+  const config = github.getConfig();
+
+  if (github.isConfigured(config)) {
+    try {
+      const file = await github.getFile(config, site.CONTENT_PATH);
+      return { raw: JSON.parse(file.text), sha: file.sha };
+    } catch (error) {
+      if (error.status === 404) return { raw: {}, sha: null };
+      toast(`No se pudo leer ${site.CONTENT_PATH} de GitHub (${error.message}).`, "error", 7000);
+    }
+  }
+
+  try {
+    const response = await fetch(new URL(site.CONTENT_PATH, SITE_BASE), { cache: "no-store" });
+    return { raw: response.ok ? await response.json() : {}, sha: null };
+  } catch {
+    return { raw: {}, sha: null };
+  }
+}
+
+async function loadSiteContent({ discover = false } = {}) {
+  if (discover) await site.discoverFields(SITE_BASE);
+
+  const { raw, sha } = await fetchPublishedContent();
+
+  site.setPublished(raw, { sha });
+}
+
+const anyDirty = () => isDirty() || site.isDirty();
+
 /* ---------------------------------------------------------
    Borrador automático (localStorage)
    --------------------------------------------------------- */
@@ -197,6 +236,8 @@ function scheduleDraftSave() {
     } catch {
       /* almacenamiento lleno o bloqueado: el borrador es solo una comodidad */
     }
+
+    site.saveDraft();
   }, 400);
 }
 
@@ -209,36 +250,63 @@ function readDraft() {
   }
 }
 
-function showDraftBanner(draft) {
-  const when = new Date(draft.savedAt).toLocaleString("es-ES", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  });
-
-  els.banner.replaceChildren(
-    el("p", {}, `Hay un borrador sin publicar guardado en este navegador (${when}).`),
+function bannerRow(text, { onRestore, onDiscard }) {
+  const row = el(
+    "div",
+    { class: "banner-row" },
+    el("p", {}, text),
     el("button", {
       class: "btn btn-primary btn-small",
       type: "button",
-      onclick: () => {
-        state.programs = draft.programs.map((program) => ({ ...program }));
-        state.current = state.programs[0] ?? null;
-        els.banner.hidden = true;
-        renderAll();
-        toast("Borrador recuperado.");
-      }
+      onclick: () => { onRestore(); closeRow(); toast("Borrador recuperado."); }
     }, "Recuperar borrador"),
     el("button", {
       class: "btn btn-ghost btn-small",
       type: "button",
-      onclick: () => {
-        localStorage.removeItem(DRAFT_KEY);
-        els.banner.hidden = true;
-      }
+      onclick: () => { onDiscard(); closeRow(); }
     }, "Descartar")
   );
 
-  els.banner.hidden = false;
+  function closeRow() {
+    row.remove();
+    els.banner.hidden = els.banner.children.length === 0;
+  }
+
+  return row;
+}
+
+const formatWhen = (iso) =>
+  new Date(iso).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+
+function showDraftBanners({ programsDraft, contentDraft }) {
+  const rows = [];
+
+  if (programsDraft) {
+    rows.push(bannerRow(
+      `Hay un borrador de programas sin publicar en este navegador (${formatWhen(programsDraft.savedAt)}).`,
+      {
+        onRestore: () => {
+          state.programs = programsDraft.programs.map((program) => ({ ...program }));
+          state.current = state.programs[0] ?? null;
+          renderAll();
+        },
+        onDiscard: () => localStorage.removeItem(DRAFT_KEY)
+      }
+    ));
+  }
+
+  if (contentDraft) {
+    rows.push(bannerRow(
+      `Hay un borrador de textos y bloques sin publicar en este navegador (${formatWhen(contentDraft.savedAt)}).`,
+      {
+        onRestore: () => { site.restoreDraft(contentDraft); renderStatus(); },
+        onDiscard: () => site.clearDraft()
+      }
+    ));
+  }
+
+  els.banner.replaceChildren(...rows);
+  els.banner.hidden = rows.length === 0;
 }
 
 /* ---------------------------------------------------------
@@ -334,15 +402,17 @@ function moveProgram(program, neighbour) {
 
 function renderStatus() {
   const diff = diffPrograms(parseBaseline(), state.programs);
+  const siteChanges = site.changeSummary();
   const allIssues = state.programs.flatMap((program) => validateProgram(program, state.programs));
-  const errors = allIssues.filter((issue) => issue.level === "error").length;
+  const errors = allIssues.filter((issue) => issue.level === "error").length + site.validate().length;
+  const total = diff.total + siteChanges.total;
 
   let stateName = "clean";
   let text = `Sin cambios · ${state.source}`;
 
-  if (diff.total > 0) {
+  if (total > 0) {
     stateName = "dirty";
-    text = `${diff.total} cambio${diff.total === 1 ? "" : "s"} sin publicar`;
+    text = `${total} cambio${total === 1 ? "" : "s"} sin publicar`;
   }
 
   if (errors > 0) {
@@ -352,7 +422,7 @@ function renderStatus() {
 
   els.status.dataset.state = stateName;
   els.statusText.textContent = text;
-  els.btnPublish.disabled = diff.total === 0;
+  els.btnPublish.disabled = total === 0;
 
   const config = github.getConfig();
   els.btnGithub.textContent = github.isConfigured(config)
@@ -649,14 +719,14 @@ async function deleteProgram() {
 
 let uploadTarget = null;
 
-function requestUpload(kind, apply) {
+function requestUpload(kind, apply, dir) {
   if (!github.isConfigured()) {
     toast("Conecta GitHub para subir archivos al repositorio.", "error");
     openGithubDialog("Conecta GitHub para poder subir archivos.");
     return;
   }
 
-  uploadTarget = { kind, apply };
+  uploadTarget = { kind, apply, dir };
   els.filePicker.accept = kind === "image" ? "image/png,image/jpeg,image/webp,image/avif,image/svg+xml" : "application/pdf";
   els.filePicker.value = "";
   els.filePicker.click();
@@ -665,7 +735,7 @@ function requestUpload(kind, apply) {
 async function handleUpload(file) {
   if (!file || !uploadTarget) return;
 
-  const { kind, apply } = uploadTarget;
+  const { kind, apply, dir } = uploadTarget;
   uploadTarget = null;
 
   if (file.size > MAX_UPLOAD_BYTES) {
@@ -675,7 +745,7 @@ async function handleUpload(file) {
 
   const config = github.getConfig();
   const name = slugifyFilename(file.name);
-  const path = `${kind === "image" ? IMAGE_DIR : PDF_DIR}/${name}`;
+  const path = `${dir ?? (kind === "image" ? IMAGE_DIR : PDF_DIR)}/${name}`;
 
   try {
     toast(`Subiendo ${name}…`, "info", 60000);
@@ -815,7 +885,7 @@ async function testGithub() {
 const publishDialog = $("#publish-dialog");
 const publishFeedback = $("#publish-feedback");
 
-function renderDiffSummary(diff) {
+function renderDiffSummary(diff, siteChanges) {
   const section = (title, items) =>
     items.length
       ? [
@@ -828,7 +898,14 @@ function renderDiffSummary(diff) {
     ...section("Nuevos", diff.added),
     ...section("Modificados", diff.changed),
     ...section("Eliminados", diff.removed),
-    ...(diff.reordered ? [el("h3", {}, "Orden"), el("p", {}, "Ha cambiado el orden del catálogo.")] : [])
+    ...(diff.reordered ? [el("h3", {}, "Orden"), el("p", {}, "Ha cambiado el orden del catálogo.")] : []),
+    ...(siteChanges.total
+      ? [
+        el("h3", {}, `Textos y bloques (${siteChanges.total})`),
+        el("ul", {}, ...siteChanges.entries.map((entry) =>
+          el("li", {}, `${entry.title}: ${entry.total} cambio${entry.total === 1 ? "" : "s"}`)))
+      ]
+      : [])
   );
 }
 
@@ -838,12 +915,21 @@ function startPublish() {
   );
 
   if (withErrors.length) {
+    showTab("programs");
     selectProgram(withErrors[0]);
     toast(
       `Corrige ${withErrors.length} programa${withErrors.length === 1 ? "" : "s"} con errores antes de publicar.`,
       "error",
       6000
     );
+    return;
+  }
+
+  const siteIssues = site.validate();
+
+  if (siteIssues.length) {
+    showTab("site");
+    toast(`Corrige «${siteIssues[0].where}»: ${siteIssues[0].message}`, "error", 9000);
     return;
   }
 
@@ -854,81 +940,152 @@ function startPublish() {
 
   const config = github.getConfig();
   const diff = diffPrograms(parseBaseline(), state.programs);
+  const siteChanges = site.changeSummary();
+  const files = [];
+  const parts = [];
 
-  renderDiffSummary(diff);
-  $("#publish-message").value =
-    `CMS: actualiza programas (${[
+  if (diff.total > 0) {
+    files.push(DATA_PATH);
+    parts.push(`programas (${[
       diff.added.length && `${diff.added.length} nuevos`,
       diff.changed.length && `${diff.changed.length} editados`,
       diff.removed.length && `${diff.removed.length} eliminados`,
       diff.reordered && "orden"
-    ].filter(Boolean).join(", ")})`;
-  $("#publish-target").textContent = `Se escribirá en ${config.owner}/${config.repo} · ${config.branch} · ${DATA_PATH}`;
+    ].filter(Boolean).join(", ")})`);
+  }
+
+  if (siteChanges.total > 0) {
+    files.push(site.CONTENT_PATH);
+    parts.push(`textos y bloques (${siteChanges.total} cambio${siteChanges.total === 1 ? "" : "s"})`);
+  }
+
+  renderDiffSummary(diff, siteChanges);
+  $("#publish-message").value = `CMS: actualiza ${parts.join(" y ")}`;
+  $("#publish-target").textContent = `Se escribirá en ${config.owner}/${config.repo} · ${config.branch} · ${files.join(" y ")}`;
   setFeedback(publishFeedback, "");
   $("#publish-confirm").disabled = false;
 
   publishDialog.showModal();
 }
 
+/**
+ * Escribe un archivo JSON en GitHub, avisando si alguien lo cambió mientras tanto.
+ * Devuelve null si el usuario cancela, o el sha nuevo.
+ */
+async function pushFile(config, { path, text, baseSha, unchangedRemotely, message }) {
+  let remote = null;
+
+  try {
+    remote = await github.getFile(config, path);
+  } catch (error) {
+    if (error.status !== 404) throw error;
+  }
+
+  if (remote) {
+    const changedRemotely = baseSha ? remote.sha !== baseSha : !unchangedRemotely(remote.text);
+
+    if (changedRemotely) {
+      const overwrite = await confirmDialog({
+        title: "El archivo ha cambiado en GitHub",
+        message:
+          `Alguien ha publicado cambios en ${path} desde que abriste el panel. Si continúas, se sobrescribirán con tu versión. Para conservarlos, cancela, exporta tu JSON y recarga el panel.`,
+        confirmLabel: "Sobrescribir",
+        danger: true
+      });
+
+      if (!overwrite) return null;
+    }
+  }
+
+  const result = await github.putFile(config, path, github.textToBase64(text), message, remote?.sha);
+
+  return result.content.sha;
+}
+
 async function publish() {
   const config = github.getConfig();
   const confirmButton = $("#publish-confirm");
-  const message = $("#publish-message").value.trim() || "CMS: actualiza programas";
+  const message = $("#publish-message").value.trim() || "CMS: actualiza contenidos";
+  const source = `GitHub · ${config.owner}/${config.repo} (${config.branch})`;
 
   confirmButton.disabled = true;
   setFeedback(publishFeedback, "Publicando…");
 
   try {
-    // ¿Ha cambiado el archivo en GitHub desde que abrimos el panel?
-    let remote = null;
+    if (isDirty()) {
+      const text = serialize(state.programs);
+      const sha = await pushFile(config, {
+        path: DATA_PATH,
+        text,
+        baseSha: state.baseSha,
+        unchangedRemotely: (remoteText) => serialize(JSON.parse(remoteText)) === state.baseline,
+        message
+      });
 
-    try {
-      remote = await github.getFile(config, DATA_PATH);
-    } catch (error) {
-      if (error.status !== 404) throw error;
-    }
-
-    if (remote) {
-      const changedRemotely = state.baseSha
-        ? remote.sha !== state.baseSha
-        : serialize(JSON.parse(remote.text)) !== state.baseline;
-
-      if (changedRemotely) {
-        const overwrite = await confirmDialog({
-          title: "El archivo ha cambiado en GitHub",
-          message:
-            "Alguien ha publicado cambios desde que abriste el panel. Si continúas, se sobrescribirán con tu versión. Para conservarlos, cancela, exporta tu JSON y recarga el panel.",
-          confirmLabel: "Sobrescribir",
-          danger: true
-        });
-
-        if (!overwrite) {
-          setFeedback(publishFeedback, "Publicación cancelada.");
-          confirmButton.disabled = false;
-          return;
-        }
+      if (sha === null) {
+        setFeedback(publishFeedback, "Publicación cancelada.");
+        confirmButton.disabled = false;
+        return;
       }
+
+      const currentId = state.current?.id?.trim();
+
+      setPrograms(JSON.parse(text), { baselineText: text, sha, source });
+      state.current = state.programs.find((program) => program.id === currentId) ?? state.programs[0] ?? null;
+      localStorage.removeItem(DRAFT_KEY);
     }
 
-    const text = serialize(state.programs);
-    const result = await github.putFile(config, DATA_PATH, github.textToBase64(text), message, remote?.sha);
-    const currentId = state.current?.id?.trim();
+    if (site.isDirty()) {
+      const text = site.getText();
+      const sha = await pushFile(config, {
+        path: site.CONTENT_PATH,
+        text,
+        baseSha: site.getBaseSha(),
+        unchangedRemotely: (remoteText) => site.normalizeText(remoteText) === site.getBaselineText(),
+        message
+      });
 
-    setPrograms(JSON.parse(text), {
-      baselineText: text,
-      sha: result.content.sha,
-      source: `GitHub · ${config.owner}/${config.repo} (${config.branch})`
-    });
-    state.current = state.programs.find((program) => program.id === currentId) ?? state.programs[0] ?? null;
+      if (sha === null) {
+        setFeedback(publishFeedback, "Publicación de textos y bloques cancelada.");
+        confirmButton.disabled = false;
+        renderAll();
+        return;
+      }
 
-    localStorage.removeItem(DRAFT_KEY);
+      site.setPublished(JSON.parse(text), { sha });
+      site.clearDraft();
+      site.render();
+    }
+
     publishDialog.close();
     renderAll();
     toast("Publicado. GitHub Pages tardará alrededor de un minuto en mostrarlo en la web.", "info", 9000);
   } catch (error) {
     setFeedback(publishFeedback, error.message, "error");
     confirmButton.disabled = false;
+    renderAll();
   }
+}
+
+/* ---------------------------------------------------------
+   Pestañas
+   --------------------------------------------------------- */
+
+function showTab(name) {
+  const isSite = name === "site";
+
+  els.viewPrograms.hidden = isSite;
+  els.viewSite.hidden = !isSite;
+
+  for (const [tab, active] of [[els.tabPrograms, !isSite], [els.tabSite, isSite]]) {
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+  }
+}
+
+function touchSite() {
+  renderStatus();
+  scheduleDraftSave();
 }
 
 /* ---------------------------------------------------------
@@ -1001,6 +1158,8 @@ function bindEvents() {
   els.importPicker.addEventListener("change", () => importJson(els.importPicker.files[0]));
   els.filePicker.addEventListener("change", () => handleUpload(els.filePicker.files[0]));
   els.btnPublish.addEventListener("click", startPublish);
+  els.tabPrograms.addEventListener("click", () => showTab("programs"));
+  els.tabSite.addEventListener("click", () => showTab("site"));
   els.btnGithub.addEventListener("click", () => openGithubDialog());
 
   // Diálogo de GitHub
@@ -1023,11 +1182,13 @@ function bindEvents() {
     ghDialog.close();
     renderStatus();
 
-    if (isDirty()) {
+    if (anyDirty()) {
       toast("Conectado. Tus cambios siguen sin publicar.");
     } else {
       try {
         await loadFromPublished();
+        await loadSiteContent();
+        site.render();
         renderAll();
         toast("Conectado. Datos cargados desde GitHub.");
       } catch (error) {
@@ -1045,7 +1206,7 @@ function bindEvents() {
 
   // Evita perder cambios al cerrar la pestaña
   window.addEventListener("beforeunload", (event) => {
-    if (isDirty()) {
+    if (anyDirty()) {
       event.preventDefault();
       event.returnValue = "";
     }
@@ -1081,15 +1242,29 @@ async function start() {
     return;
   }
 
+  try {
+    await loadSiteContent({ discover: true });
+    site.mount({
+      nav: els.siteNav,
+      editor: els.siteEditor,
+      onChange: touchSite,
+      requestUpload,
+      resolveAsset
+    });
+  } catch (error) {
+    els.tabSite.disabled = true;
+    toast(`«Textos y bloques» no está disponible: ${error.message}`, "error", 9000);
+  }
+
   renderAll();
 
   const draft = readDraft();
+  const programsDraft = draft && serialize(draft.programs) !== state.baseline ? draft : null;
+  const contentDraft = els.tabSite.disabled ? null : site.readDraft();
 
-  if (draft && serialize(draft.programs) !== state.baseline) {
-    showDraftBanner(draft);
-  } else {
-    localStorage.removeItem(DRAFT_KEY);
-  }
+  if (!programsDraft) localStorage.removeItem(DRAFT_KEY);
+
+  showDraftBanners({ programsDraft, contentDraft });
 }
 
 start();

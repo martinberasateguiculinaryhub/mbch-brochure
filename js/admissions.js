@@ -38,6 +38,17 @@ function createListBlock(block = []) {
     .join("");
 }
 
+/** Requisitos en columnas (Formación Profesional: Grado Medio / Grado Superior). */
+function createColumns(groups = []) {
+  const columns = groups
+    .map(({ title = "", items = [] }) =>
+      `<div class="fp-access-column">${title ? `<h4>${title}</h4>` : ""}${renderList(items)}</div>`
+    )
+    .join("");
+
+  return `<div class="fp-access-grid">${columns}</div>`;
+}
+
 export function updateAdmissionsContent(category) {
   const stepsContainer = document.querySelector("#admissions-steps-content");
   const accessContainer = document.querySelector("#admissions-access-content");
@@ -48,7 +59,14 @@ export function updateAdmissionsContent(category) {
     return;
   }
 
+  // wrapLists: Formación Profesional se pintó siempre dentro de una lista (<ul><li>…); se mantiene.
+  const wrap = (html) => (content.wrapLists ? renderList([html]) : html);
+
   stepsContainer.innerHTML = createAdmissionSteps(content.steps);
-  accessContainer.innerHTML = createListBlock(content.access);
-  documentsContainer.innerHTML = createListBlock(content.documents);
+  accessContainer.innerHTML = wrap(
+    content.accessLayout === "columns"
+      ? createColumns(content.access)
+      : createListBlock(content.access)
+  );
+  documentsContainer.innerHTML = wrap(createListBlock(content.documents));
 }

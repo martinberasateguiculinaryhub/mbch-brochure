@@ -8,15 +8,19 @@ Brochure interactivo de **Martín Berasategui Culinary Hub**. Sitio estático (H
 index.html          Estructura y contenido editorial de la página
 data/
   programs.json     Catálogo de programas (lo edita el panel admin/; también se puede editar a mano)
+  content.json      Ajustes de textos, imágenes, enlaces, fondos, diplomas y admisión (lo escribe el panel; solo guarda lo que cambia)
 admin/
-  index.html        Gestor de programas (CMS) → https://TU-USUARIO.github.io/TU-REPO/admin/
+  index.html        Gestor de contenidos (CMS) → https://TU-USUARIO.github.io/TU-REPO/admin/
   admin.css · admin.js · schema.js · github.js
+  site-content.js · markup.js    Pestaña «Textos y bloques»
 css/
   tokens.css        Fuente central de diseño: fuentes locales, colores, tipografía, espaciado, radios, z-index…
   styles.css        Estilos, organizados en bloques numerados que siguen el orden de la página
 js/
   app.js            Punto de entrada: arranca cada módulo
-  data.js           Contenido: categorías, titulaciones, admisión + carga de data/programs.json
+  data.js           Contenido por defecto: categorías, titulaciones, admisión + carga de data/programs.json
+  content.js        Aplica data/content.json (textos, imágenes, enlaces, fondos) al cargar la página
+  sanitize.js       Saneado del HTML de los textos (solo strong, em y br)
   utils.js          escapeHTML, validación de URLs, renderList
   dialogs.js        Apertura/cierre de TODOS los popups (<dialog>) y bloqueo de scroll
   navigation.js     Menú móvil y enlace activo (IntersectionObserver)
@@ -33,6 +37,7 @@ documents/          (no incluido en la entrega) PDFs de los programas
 
 - **Tokens primero.** Colores, pesos y tamaños de fuente, radios y transiciones se leen de `tokens.css`. Si un valor se repite, se añade un token en vez de repetir el literal.
 - **Orden del CSS = orden de la página.** `styles.css` va de lo general (reset, componentes compartidos, header) a cada sección (`SECTION 01…07`), footer, popups, ficha de programa, animaciones y responsive.
+- **Tamaños fluidos.** Los márgenes de sección (`--section-pad-*`, `--section-min-height`) y los títulos grandes (`--font-size-display`, `4xl`–`6xl`) usan `clamp()` en `tokens.css`: se ajustan solos al ancho de pantalla. Para hacer toda la web más grande o pequeña, empieza por esos tokens.
 - **Cascada.** No hay selectores duplicados: cada selector aparece una sola vez por contexto. La ficha de programa conserva el ámbito `#program-dialog` (ID) para mantener su especificidad.
 - **Popups.** Cualquier elemento con `data-dialog-target="id-del-dialog"` abre ese `<dialog>`. Cierre por botón (`.institution-dialog-close` / `.dialog-close`), clic en el fondo y Esc se gestionan en `dialogs.js`.
 - **Contenido.** Los textos editoriales viven en `index.html` y `data.js`. Los **programas** viven en `data/programs.json` y se gestionan desde el panel `admin/` (ver más abajo); la tarjeta, la ficha y el filtrado se generan solos. El esquema de un programa está documentado en la cabecera de `data.js`.
@@ -49,7 +54,7 @@ python3 -m http.server 8000
 
 Más detalle de la auditoría, el código eliminado y los puntos pendientes: `../mbch-audit/INFORME-AUDITORIA.md`.
 
-## Gestor de programas (CMS)
+## Gestor de contenidos (CMS)
 
 `/admin/` es un panel estático (sin servidor ni build) para crear, editar, ordenar, duplicar y eliminar programas sin tocar código.
 
@@ -69,3 +74,20 @@ El token se guarda solo en el `localStorage` de ese navegador; «Desconectar» l
 **Añadir un campo nuevo a los programas.** Añádelo en `admin/schema.js` (`KEY_ORDER`, validación), en el formulario de `admin/index.html` con `data-field="nombre"` y úsalo en `js/catalog.js`. El panel conserva sin tocar cualquier clave que no conozca.
 
 **Pruebas locales.** `python3 -m http.server 8000` y abre `http://localhost:8000/admin/` (sin token solo se puede editar, importar y exportar).
+
+
+### Textos y bloques de la web
+
+La pestaña **Textos y bloques** del panel edita todos los textos, imágenes y enlaces de la web (menú, portada, instituciones, cultura, carreras, Barcelona, popups, pie…), los fondos de portada y de Carreras Profesionales, los diplomas de «Titulaciones» y las listas de Admisión. No añade, quita ni reordena secciones.
+
+**Cómo funciona.** Cada elemento editable de `index.html` lleva una marca (`data-cms="hero.02"`, `data-cms-img`, `data-cms-href`, `data-cms-src`, `data-cms-content`; los bloques, `data-cms-block`). El HTML sigue siendo el contenido por defecto: el panel lo lee y solo guarda en `data/content.json` lo que cambias. Al cargar, `js/content.js` aplica ese archivo; si no existe o falla, la web se ve como siempre. «↺ Restaurar» vuelve al original (y lo quita del JSON).
+
+**Formato de los textos.** `**negrita**`, `*cursiva*` e Intro para un salto de línea. Solo se admiten esas tres cosas: cualquier otro HTML se elimina al guardar y al mostrar.
+
+**Imágenes.** Cada imagen tiene ruta y texto alternativo; «Subir imagen…» la sube a `assets/images/` del repositorio. Las rutas deben ser `./assets/…` o una URL `https`.
+
+**Publicar.** Un solo botón publica lo que haya cambiado: `data/programs.json`, `data/content.json` o ambos (un commit por archivo). Hay borrador automático por separado para programas y para textos.
+
+**Añadir un texto nuevo editable.** Añade `data-cms="seccion.NN" data-cms-label="Etiqueta"` al elemento (solo texto, con `strong`/`em`/`br` como mucho, más una flecha `<span aria-hidden="true">` opcional al final). Aparece solo en el panel. Para agrupar campos, marca el contenedor con `data-cms-block="Nombre"`.
+
+**Anti-parpadeo.** Un script mínimo en `<head>` oculta los textos marcados hasta que se aplican los ajustes (máximo 2,5 s).

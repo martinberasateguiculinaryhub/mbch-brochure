@@ -713,3 +713,131 @@ textarea:focus {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Pestañas ---------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  align-self: stretch;
+  align-items: flex-end;
+}
+
+.tab {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-white);
+}
+
+.tab.is-active {
+  border-bottom-color: var(--color-brand-primary);
+  color: var(--color-white);
+}
+
+/* ---------- Textos y bloques ---------- */
+
+.site-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.site-hint code {
+  font-size: 11px;
+}
+
+.site-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 12px;
+  border-left: 3px solid transparent;
+}
+
+.site-field.is-modified {
+  border-left-color: #f2a900;
+}
+
+.site-field .field-restore {
+  align-self: flex-start;
+}
+
+.site-subcard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--color-line);
+}
+
+.site-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.banner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.banner-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.thumb[data-missing]::after {
+  content: "No se encuentra el archivo en la web";
+}
+
+.thumb[data-missing] img {
+  display: none;
+}
+
+/* ---------- Barra superior compacta (con pestañas) ---------- */
+
+.topbar {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.topbar-title,
+.tab,
+.topbar-actions .btn {
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  flex-wrap: nowrap;
+}
+
+.status {
+  min-width: 0;
+  flex: 1 1 120px;
+}
+
+#status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .topbar-actions {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+}
