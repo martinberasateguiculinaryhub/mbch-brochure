@@ -198,7 +198,7 @@
   --section-pad-top: clamp(80px, 7.5vw, 120px);
   --section-pad-bottom: clamp(56px, 4.5vw, 82px);
   --section-pad-x: clamp(24px, 4vw, 54px);
-  --section-min-height: 85svh;
+  --section-min-height: calc(100svh - var(--header-height));
 
 
   /* -------------------------------------------------------
@@ -248,4 +248,12 @@
 
   --focus-outline: 3px solid var(--color-brand-primary);
   --focus-offset: 4px;
+}
+
+/* En móvil la cabecera mide más (logotipo + botón de menú): el alto de pantalla
+   y el desplazamiento de anclas lo tienen en cuenta. */
+@media (max-width: 760px) {
+  :root {
+    --header-height: 92px;
+  }
 }

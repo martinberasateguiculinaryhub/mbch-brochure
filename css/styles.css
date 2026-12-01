@@ -25,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 24px);
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -149,10 +149,11 @@ h3 em {
   line-height: 1.5;
 }
 
-/* Desplazamiento de anclas. El valor negativo es el original (ver informe: pendiente de revisión). */
+/* Desplazamiento de anclas: cada sección queda justo bajo la cabecera fija
+   (scroll-padding-top en html) y ocupa el alto restante de la pantalla. */
 
 section[id] {
-  scroll-margin-top: -100px;
+  scroll-margin-top: 0;
 }
 
 /* Utilidad de accesibilidad: sin uso actual en HTML/JS; se conserva como utilidad genérica. */
@@ -408,7 +409,7 @@ section[id] {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: max(520px, calc(92svh - var(--header-height)));
+  min-height: max(520px, var(--section-min-height));
   height: auto;
   padding: clamp(64px, 6vw, 88px) var(--section-pad-x) var(--section-pad-bottom);
   overflow: hidden;
@@ -2428,4 +2429,16 @@ dialog[open]>* {
 html.cms-pending [data-cms],
 html.cms-pending [data-cms-img] {
   visibility: hidden;
+}
+
+
+/* Cada bloque ocupa como mínimo toda la pantalla (bajo la cabecera), para que
+   al navegar por el menú no asome el siguiente bloque. El catálogo es la excepción:
+   su altura depende del número de programas. */
+.admissions-section {
+  min-height: var(--section-min-height);
+}
+
+.catalog-section {
+  min-height: 0;
 }
