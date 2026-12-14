@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "fields": {
+    "meta.title": "Martín Berasategui Culinary Hub | Interactive brochure",
+    "nav.01": "The Institution",
+    "nav.02": "Culture & Training",
+    "nav.03": "Academic Programs",
+    "nav.04": "Career Services",
+    "nav.05": "Barcelona",
+    "nav.06": "Admissions",
+    "hero.01": "MARTÍN BERASATEGUI",
+    "hero.02": "The pinnacle of gastronomy <em>as a training standard.</em>",
+    "hero.03": "The culinary school of <strong>Martín Berasategui</strong>, the Spanish chef with the most Michelin stars in Spain. A project with its own identity that brings his vision of <strong>haute cuisine</strong> to the training of new generations. <strong>Excellence, effort, technique, discipline, respect for the product and innovation</strong> come together to train the professionals who will define the <strong>future of gastronomy</strong>.",
+    "hero.04": "Martín Berasategui's experience goes beyond gastronomic excellence. His ability to turn a culinary culture into <strong>brands, projects and business models </strong>has driven initiatives with international reach, making his legacy a benchmark in the <strong>business world</strong> as well.",
+    "hero.05": "12",
+    "hero.06": "Michelin Stars",
+    "hero.07": "50+",
+    "hero.08": "Years devoted to gastronomy",
+    "hero.09": "+3400",
+    "hero.10": "Students",
+    "hero.11": "+45",
+    "hero.12": "NATIONALITIES EVERY YEAR",
+    "hero.13": "Discover Martín Berasategui Culinary Hub",
+    "institution.01": "A solid foundation for <em>your future.</em>",
+    "institution.02": "A history tied to the evolution of gastronomy, the backing of leading institutions and training with several degree options.",
+    "institution.03": "01 / THE SCHOOL",
+    "institution.04": "How we understand gastronomy",
+    "institution.05": "From a project specialized in gastronomy to a new stage that brings in the culinary culture of Martín Berasategui.",
+    "institution.06": "Get to know the School",
+    "institution.07": "02 / INSTITUTIONAL BACKING",
+    "institution.08": "Universitat de Barcelona and Planeta Formación Universidades",
+    "institution.09": "Discover the role of the institutions that back the project and the academic training.",
+    "institution.10": "Our institutional backing",
+    "institution.11": "03 / DEGREES",
+    "institution.12": "Training with recognition",
+    "institution.13": "Explore the types of qualification and the academic features associated with each program.",
+    "institution.14": "Explore degrees",
+    "institution.15": "Discover the values, the culture and the culinary vision that define the way we understand training.",
+    "institution.16": "Culture & Training",
+    "history.01": "THE SCHOOL",
+    "history.02": "A story of evolution and <em>excellence.</em>",
+    "history.03": "Product, kitchen, dining room, management, business, culture and experience are learned together, because that is how the industry works. That is why technique and management are part of the same training.<br>Martín Berasategui Culinary Hub is a higher school of gastronomy based in Barcelona, born from the alliance between Martín Berasategui and Planeta Formación Universidades. It is his legacy for the industry's new generations: his way of cooking, leading and sustaining a business, turned into the method taught in every program. <strong>We train professionals ready to make sound decisions and work as a team in highly demanding environments.</strong>",
+    "history.04": "2022",
+    "history.05": "THE BEGINNINGS",
+    "history.06": "Barcelona Culinary Hub is born",
+    "history.07": "The school begins its journey as part of Planeta Formación y Universidades, with a proposal that connects gastronomy, culinary technique and restaurant business management.",
+    "history.08": "2026",
+    "history.09": "A NEW STAGE",
+    "history.10": "Martín Berasategui joins the project",
+    "history.11": "On 24 March a new stage of the school is presented under the name Barcelona Culinary Hub by Martín Berasategui. His culture is integrated into the academic proposal, with special attention to respect for the product, technical rigor and creativity.",
+    "history.12": "The new stage includes an Academic and Culinary Excellence Committee and the appointment of Philippe Labbé as technical director.",
+    "history.13": "TODAY",
+    "history.14": "BRAND EVOLUTION",
+    "history.15": "Martín Berasategui Culinary Hub",
+    "history.16": "The school evolves toward an identity that places Martín Berasategui at the heart of its proposal, while keeping its connection with Planeta Formación Universidades and its specialization in culinary training.",
+    "support.01": "INSTITUTIONAL BACKING",
+    "support.02": "UNIVERSITAT DE BARCELONA",
+    "support.03": "Academic backing for the relevant programs",
+    "support.04": "The University of Barcelona (UB) is a leading academic institution in Spain and is internationally recognized. Founded in 1450, with more than 560 years of history, it has a long record of educational excellence and significant contributions to society.",
+    "support.05": "The University of Barcelona is considered the best university in Spain by most international rankings. In Europe, its position ranges from 18th to 90th, depending on the criteria used. Worldwide, it ranks between 60th and 200th, depending on the calculation method.",
+    "support.06": "THE World University Rankings by subject 2024",
+    "support.07": "- 1st best Spanish university in Business and Economics.",
+    "support.08": "The University of Barcelona holds prominent positions in the international rankings that provide data for the business field, including the prestigious QS World University Rankings and THE World University Rankings.",
+    "support.09": "University Ranking by Academic Performance 2023",
+    "support.10": "1st Spanish university.",
+    "support.11": "CWUR World University Rankings 2023-2024",
+    "support.12": "1st Spanish university.",
+    "support.13": "CWTS Leiden Ranking 2023",
+    "support.14": "1st Spanish university.",
+    "support.15": "Depending on the conditions of each program, students may obtain a UB university degree and a Martín Berasategui Culinary Hub own degree.",
+    "support.16": "PLANETA FORMACIÓN UNIVERSIDADES",
+    "support.17": "An educational project connected <em>with the future.</em>",
+    "support.18": "Martín Berasategui Culinary Hub is part of Planeta Formación Universidades, the training division of Grupo Planeta and its international higher-education network. It has twenty-two educational institutions in Spain, Andorra, France, Italy, North Africa, the United States and Colombia. Every year more than 100,000 students from 114 different nationalities study at its business schools, universities, specialized higher schools and vocational training centers.",
+    "degreesDialog.01": "Degrees - Master's",
+    "degreesDialog.02": "Degrees - Bachelor's",
+    "degreesDialog.03": "Degrees - Vocational Training (CCFF)",
+    "degreesDialog.04": "ACADEMIC BACKING",
+    "degreesDialog.05": "Training with several degree options.",
+    "culture.01": "Much more than studying gastronomy.<br><em>Learn, practice and push your limits.</em>",
+    "culture.02": "Training that goes beyond technique. Learn through rigor, practice and a work culture that sees excellence as a daily attitude.",
+    "culture.03": "01 / PRODUCT",
+    "culture.04": "Respect for the product",
+    "culture.05": "Know the raw ingredient, understand its value and learn to treat it with sensitivity, precision and respect.",
+    "culture.06": "02 / EXCELLENCE",
+    "culture.07": "Demand and excellence",
+    "culture.08": "Take care of every detail, work with rigor and strive to improve every day. Excellence is built with effort, discipline and the will to surpass yourself.",
+    "culture.09": "03 / INNOVATION",
+    "culture.10": "Innovation with roots",
+    "culture.11": "Evolve from technique, tradition and knowledge of the craft. Innovate without losing sight of what gives meaning to every creation.",
+    "culture.12": "04 / TEAM",
+    "culture.13": "Humility, leadership and teamwork",
+    "culture.14": "Learn from others, share knowledge and take responsibility for contributing to the collective result.",
+    "culture.15": "05 / DISCIPLINE",
+    "culture.16": "Effort and discipline",
+    "culture.17": "Excellence is built day by day. Learn to work with consistency, face every challenge with determination and push your limits through practice and dedication.",
+    "culture.18": "01 / ADVANCED TRAINING",
+    "culture.19": "MASTER'S DEGREES",
+    "culture.20": "02 / UNIVERSITY TRAINING",
+    "culture.21": "BACHELOR'S",
+    "culture.22": "03 / VOCATIONAL TRAINING",
+    "culture.23": "VOCATIONAL PROGRAMS",
+    "catalog.01": "ACADEMIC CATALOG",
+    "catalog.02": "Find your program",
+    "catalog.03": "All",
+    "catalog.04": "Master's",
+    "catalog.05": "Bachelor's",
+    "catalog.06": "Vocational Training",
+    "catalog.07": "No programs match those criteria. Try another search or category.",
+    "careers.01": "YOUR TALENT. YOUR PATH. YOUR FUTURE.",
+    "careers.02": "CAREER SERVICES",
+    "careers.03": "The <strong>Career Services</strong> department gives students tools, resources and specialized guidance to strengthen their profile, reinforce their applications and widen their professional development opportunities.",
+    "careers.04": "01.",
+    "careers.05": "CAREER LAUNCH",
+    "careers.06": "Build your professional future from the ground up. Get ready to take your first steps and show your talent in the culinary industry.",
+    "careers.07": "See how we support you",
+    "careers.08": "02.",
+    "careers.09": "SPECIALIZATION AND GROWTH",
+    "careers.10": "Professionals looking for a master's to strengthen their judgment, technique and professional reach.",
+    "careers.11": "See how to grow",
+    "careers.12": "03.",
+    "careers.13": "ENTREPRENEURSHIP",
+    "careers.14": "Turn your ideas into projects with their own identity and develop a business vision to drive new culinary initiatives.",
+    "careers.15": "See how to start a business",
+    "careers.16": "Your future doesn't follow a single path. We help you find yours.",
+    "careers.17": "Live the Experience",
+    "careerStart.01": "CAREER SERVICES",
+    "careerStart.02": "01 / CAREER LAUNCH",
+    "careerStart.03": "For young people looking for a vocational program or a Bachelor's to <em>turn their vocation into a profession.</em>",
+    "careerStart.04": "Take your first steps in the culinary industry with tools to identify your opportunities, communicate your talent and prepare to enter the job market.",
+    "careerStart.05": "Career Services",
+    "careerStart.06": "Curricular internships.",
+    "careerStart.07": "CV and interview preparation.",
+    "careerStart.08": "Guidance on what to expect from the working world.",
+    "careerStart.09": "Support&nbsp;in turning internships into&nbsp;job placements.",
+    "careerEvolution.01": "CAREER SERVICES",
+    "careerEvolution.02": "02 / SPECIALIZATION AND GROWTH",
+    "careerEvolution.03": "For professionals looking for a master's to <em>strengthen their judgment, technique and professional reach.</em>",
+    "careerEvolution.04": "If you are already part of the industry, it is time to keep growing. Identify new professional possibilities and develop the skills needed to face new challenges.",
+    "careerEvolution.05": "Career Services",
+    "careerEvolution.06": "CV improvement and interview preparation for a&nbsp;higher level of job placement.",
+    "careerEvolution.07": "Interpersonal skills workshops (soft skills)&nbsp;for HR.",
+    "careerEvolution.08": "Guidance for extracurricular internships in top-level restaurants and European experience.",
+    "careerEvolution.09": "Workshops of different kinds, such as industry English.",
+    "careerEvolution.10": "Training add-ons to develop management skills - AI Course &amp; Skills Add-ons",
+    "careerEntrepreneurship.01": "CAREER SERVICES",
+    "careerEntrepreneurship.02": "03 / ENTREPRENEURSHIP",
+    "careerEntrepreneurship.03": "For people who want to <em>create, launch or grow a culinary project.</em>",
+    "careerEntrepreneurship.04": "Gastronomy is also a space to innovate, create concepts and build your own businesses. Turn your vision into a project with personality and a distinctive value proposition.",
+    "careerEntrepreneurship.05": "Career Services",
+    "careerEntrepreneurship.06": "Online workshop where you can experience designing a Minimum Viable Product (MVP)",
+    "careerEntrepreneurship.07": "Workshops such as: developing your personal brand to strengthen your visibility and professional credibility.",
+    "experience.01": "BARCELONA · GASTRONOMY · CULTURE",
+    "experience.02": "Study gastronomy <em>in an extraordinary city.</em>",
+    "experience.03": "Barcelona is much more than a place to study. It is a city where culinary tradition, creativity and innovation coexist with a gastronomic industry of international reach.",
+    "experience.04": "01 / CULINARY CULTURE",
+    "experience.05": "BARCELONA, AN INTERNATIONAL GASTRONOMIC STAGE",
+    "experience.06": "Barcelona has 27 restaurants recognized by the Michelin Guide in 2026 and welcomes around 16 million tourists a year. A benchmark where avant-garde, Mediterranean tradition and international culinary trends coexist.",
+    "experience.07": "02 / INDUSTRY",
+    "experience.08": "CONNECTED WITH THE REALITY OF THE INDUSTRY",
+    "experience.09": "Catalonia has an agri-food ecosystem that generates close to 58 billion euros and employs more than 177,000 people. A sector that connects restaurants, hospitality, industry, distribution and innovation, with many professional and entrepreneurial opportunities.",
+    "experience.10": "03 / LIFESTYLE",
+    "experience.11": "GASTRONOMY IS LEARNED BY LIVING IT",
+    "experience.12": "Barcelona offers a multicultural, international gastronomic ecosystem where cuisines, cultures and trends from all over the world coexist. On top of this experience comes our campus of more than 4,000 m², with professional kitchens, specialized workshops and sensory classrooms to learn through practice and connect with the reality of the industry.",
+    "experience.13": "Train at Martín Berasategui Culinary Hub and discover everything Barcelona can bring to your culinary future.",
+    "experience.14": "See the Facilities",
+    "experience.15": "Admissions Process",
+    "admissions.01": "ADMISSIONS PROCESS",
+    "admissions.02": "Your next step <em>starts here.</em>",
+    "admissions.03": "Admissions process",
+    "admissions.04": "We support you step by step throughout the process.",
+    "admissions.05": "Entry requirements",
+    "admissions.06": "Find out the academic conditions needed to enter the program.",
+    "admissions.07": "Required documents",
+    "admissions.08": "Prepare the documents needed to complete your application.",
+    "footer.01": "MARTÍN BERASATEGUI CULINARY HUB",
+    "footer.02": "EXCELLENCE · TRAINING · FUTURE",
+    "meta.description": "Discover Martín Berasategui Culinary Hub: culinary training, haute cuisine, management and innovation in Barcelona."
+  },
+  "attrs": {
+    "Martín Berasategui Culinary Hub - Inicio": "Martín Berasategui Culinary Hub - Home",
+    "Navegación principal": "Main navigation",
+    "Idioma": "Language",
+    "Excelencia de la escuela": "The school's excellence",
+    "Cerrar ventana": "Close window",
+    "Seleccionar tipo de formación": "Select type of training",
+    "Cerrar imagen ampliada": "Close enlarged image",
+    "Filtrar programas por categoría": "Filter programs by category",
+    "Buscar programas": "Search programs",
+    "Volver al inicio": "Back to top",
+    "Cerrar ficha del programa": "Close program details",
+    "Respaldo académico e institucional": "Academic and institutional backing",
+    "Formación gastronómica y desarrollo profesional": "Culinary training and professional development",
+    "Universitat de Barcelona": "Universitat de Barcelona",
+    "Diploma universitario de Martín Berasategui Culinary Hub": "University diploma of Martín Berasategui Culinary Hub",
+    "Diploma propio de Martín Berasategui Culinary Hub": "Martín Berasategui Culinary Hub own diploma",
+    "Diploma Superior de la Universitat de Barcelona": "Higher Diploma of the Universitat de Barcelona",
+    "Ingredientes frescos y materia prima": "Fresh ingredients and raw produce",
+    "Emplatado preciso de alta cocina": "Precise haute cuisine plating",
+    "Experimentación y creatividad gastronómica": "Culinary experimentation and creativity",
+    "Equipo de profesionales trabajando en cocina": "Team of professionals working in a kitchen",
+    "Estudiante de gastronomía desarrollando sus habilidades profesionales": "Culinary student developing professional skills",
+    "Profesional de la gastronomía trabajando en una cocina de alta gama": "Culinary professional working in a high-end kitchen",
+    "Buscar un programa…": "Search for a program…",
+    "Descubre Barcelona y la experiencia de Martín Berasategui Culinary Hub": "Discover Barcelona and the Martín Berasategui Culinary Hub experience"
+  },
+  "degrees": {
+    "master": {
+      "title": "Two degrees. One specialized training.",
+      "description": "Review the two types of qualification and their academic features.",
+      "diplomas": [
+        {
+          "title": "Universitat de Barcelona degree",
+          "description": "Qualification associated with the programs for students who already hold university-level academic recognition.",
+          "image": "./assets/images/titulo-master-ub.jpg",
+          "alt": "University diploma of Martín Berasategui Culinary Hub"
+        },
+        {
+          "title": "Martín Berasategui Culinary Hub own degree",
+          "description": "The school's own training recognition, according to the academic conditions of each program.",
+          "image": "./assets/images/diploma-bch-master.png",
+          "alt": "Martín Berasategui Culinary Hub own diploma"
+        },
+        {
+          "title": "Higher Diploma of the Universitat de Barcelona",
+          "description": "Training recognition from the University of Barcelona, for students without prior university recognition.",
+          "image": "./assets/images/diploma-ub.jpg",
+          "alt": "Higher Diploma of the Universitat de Barcelona"
+        }
+      ]
+    },
+    "grado": {
+      "title": "University degree.",
+      "description": "Learn about the academic accreditations of our bachelor's degrees.",
+      "diplomas": [
+        {
+          "title": "Martín Berasategui Culinary Hub university degree",
+          "description": "Qualification for the bachelor's program. Issued by Martín Berasategui Culinary Hub",
+          "image": "./assets/images/diploma-bch-grado.png",
+          "alt": "Bachelor's university degree"
+        },
+        {
+          "title": "Universitat de Barcelona degree",
+          "description": "Qualification for the bachelor's program. Issued by the Universitat de Barcelona",
+          "image": "./assets/images/diploma-grado-universitario-de-la-ub.png",
+          "alt": "Bachelor's university degree"
+        }
+      ]
+    },
+    "fp": {
+      "title": "Official Vocational Training qualification.",
+      "description": "Learn about the official qualifications of our vocational programs.",
+      "diplomas": [
+        {
+          "title": "Higher Technician degree",
+          "description": "Official qualification for Higher Vocational Programs.",
+          "image": "./assets/images/diploma-bch-fp.png",
+          "alt": "Official Vocational Training degree"
+        },
+        {
+          "title": "Intermediate Technician degree",
+          "description": "Official qualification for Intermediate Vocational Programs.",
+          "image": "./assets/images/diploma-bch-fp.png",
+          "alt": "Official Vocational Training degree"
+        }
+      ]
+    }
+  },
+  "admissions": {
+    "master": {
+      "steps": [
+        "Admission application",
+        "Personal interview",
+        "Submission of documents and motivation letter",
+        "Evaluation by the Admissions Committee",
+        "Enrollment"
+      ],
+      "access": [
+        "<strong>Academic route</strong>: university degree (Bachelor's, Licentiate, Engineering or equivalent).",
+        "<strong>Professional route</strong>: demonstrable experience in the culinary sector (at least 2 years recommended).",
+        "Aimed at professionals in cooking, pastry, bakery, restaurants and culinary management.",
+        "To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must meet the established academic requirements and hold a university degree.",
+        "Professionals who enter through professional experience may obtain a Higher Diploma after passing the program's assessments."
+      ],
+      "documents": [
+        "Valid national ID, foreigner ID or passport.",
+        "Up-to-date curriculum vitae.",
+        "University degree or equivalent academic accreditation.",
+        "Academic transcript, where applicable.",
+        "Motivation letter."
+      ]
+    },
+    "grado": {
+      "steps": [
+        "Personal interview",
+        "Admission application and ID",
+        "Admission test",
+        "Place approval",
+        "Enrollment"
+      ],
+      "access": [
+        {
+          "title": "NATIONAL",
+          "items": [
+            "Baccalaureate with university entrance exam (PAU) passed.",
+            "Higher Vocational Training program.",
+            "Transfer of academic record from other university studies.",
+            "Spanish university degree.",
+            "Access for people over 25 with the access exam passed.",
+            "Access for people over 40 with work experience.",
+            "Access for people over 45."
+          ]
+        },
+        {
+          "title": "INTERNATIONAL",
+          "items": [
+            "Baccalaureate from other countries, officially recognized.",
+            "Foreign qualification recognized as equivalent to the Higher Technician degree."
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "NATIONAL",
+          "items": [
+            "Valid national ID or passport.",
+            "University pre-registration with the Generalitat de Catalunya.",
+            "Baccalaureate certificate and proof of university entrance exam (PAU).",
+            "Higher Technician degree, for entry from Vocational Training.",
+            "University academic record, for transfer of record.",
+            "University degree, where applicable.",
+            "For people over 25, 40 or 45: corresponding accreditation."
+          ]
+        },
+        {
+          "title": "INTERNATIONAL",
+          "items": [
+            "Foreigner ID or valid passport.",
+            "University pre-registration with the Generalitat de Catalunya.",
+            "Official recognition of academic studies.",
+            "UNEDasiss credential: for European education systems."
+          ]
+        }
+      ]
+    },
+    "fp": {
+      "steps": [
+        "Personal interview",
+        "Admission application and ID",
+        "Place approval",
+        "Enrollment"
+      ],
+      "access": [
+        {
+          "title": "INTERMEDIATE LEVEL - <strong>Cooking and Gastronomy</strong>",
+          "items": [
+            "Compulsory Secondary Education (ESO) certificate or equivalent.",
+            "Other access routes provided for by current Vocational Training regulations."
+          ]
+        },
+        {
+          "title": "HIGHER LEVEL - <strong>Kitchen Management</strong>",
+          "items": [
+            "Baccalaureate certificate.",
+            "Vocational Training Technician degree.",
+            "Equivalent qualification or access through other routes provided for by current regulations."
+          ]
+        }
+      ],
+      "documents": [
+        "Valid national ID, foreigner ID or passport.",
+        "ESO certificate, for access to the Intermediate level.",
+        "Baccalaureate or Vocational Training Technician certificate, for access to the Higher level.",
+        "Academic transcript, where applicable.",
+        "Proof of having passed the access exam, if this route is used.",
+        "For foreign studies: the corresponding recognition or validation documents."
+      ]
+    }
+  }
+}
