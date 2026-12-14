@@ -121,13 +121,40 @@ export async function loadPrograms() {
 
   // Normaliza los campos de lista para que el resto del código no falle
   // si un programa se guardó sin highlights o careerPaths.
-  programs = data.map((program) => ({
+  basePrograms = data.map((program) => ({
     ...program,
     highlights: program.highlights ?? [],
     careerPaths: program.careerPaths ?? [],
   }));
 
+  programs = basePrograms;
+
   return programs;
+}
+
+/** Programas en español, tal como están en data/programs.json. */
+let basePrograms = [];
+
+/**
+ * Superpone una traducción ({ [id]: { title, summary, … } }) al catálogo.
+ * Sin traducción (null) se vuelve al español. Lo que no esté traducido
+ * se queda en español.
+ */
+export function setProgramTranslations(translations = null) {
+  programs = translations
+    ? basePrograms.map((program) =>
+        translations[program.id] ? { ...program, ...translations[program.id] } : program
+      )
+    : basePrograms;
+
+  return programs;
+}
+
+/** Cambia las etiquetas de categoría al idioma pedido (por claves de i18n). */
+export function setCategoryLabels(translate) {
+  categories.forEach((category) => {
+    category.label = translate(`category.${category.id}`);
+  });
 }
 
 
@@ -310,8 +337,20 @@ export const admissionsContent = {
    admisión por los guardados desde admin/. Se modifica el objeto
    en su sitio: degrees.js y admissions.js lo leen al abrirse.
    --------------------------------------------------------- */
+const pristine = JSON.parse(JSON.stringify({ degreesContent, admissionsContent }));
+
 export function applyDataOverrides({ degrees, admissions } = {}) {
-  for (const [target, source] of [[degreesContent, degrees], [admissionsContent, admissions]]) {
+  const sources = [
+    [degreesContent, pristine.degreesContent, degrees],
+    [admissionsContent, pristine.admissionsContent, admissions]
+  ];
+
+  for (const [target, original, source] of sources) {
+    // Siempre se parte del contenido por defecto: así se puede cambiar de idioma en vivo.
+    for (const category of Object.keys(original)) {
+      target[category] = JSON.parse(JSON.stringify(original[category]));
+    }
+
     if (!source || typeof source !== "object") continue;
 
     for (const [category, value] of Object.entries(source)) {

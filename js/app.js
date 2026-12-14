@@ -5,6 +5,7 @@
 
    js/
    ├─ app.js         → este archivo
+   ├─ i18n.js        → idioma (ES/EN), cadenas de la interfaz y carga de traducciones
    ├─ content.js     → textos, imágenes y enlaces editados desde admin/ (data/content.json)
    ├─ sanitize.js    → saneado del HTML de los textos
    ├─ data.js        → contenido (titulaciones, admisión) y carga de data/programs.json
@@ -16,13 +17,21 @@
    └─ degrees.js     → popup de titulaciones y lightbox
    ========================================================= */
 
-import { categories, loadPrograms, applyDataOverrides } from "./data.js";
-import { loadContent, applyContent, revealPage } from "./content.js";
+import { categories, loadPrograms, applyDataOverrides, setProgramTranslations, setCategoryLabels } from "./data.js";
+import { loadContent, applyContent, mergeContent, revealPage } from "./content.js";
+import {
+  LANGUAGES,
+  detectLanguage,
+  rememberLanguage,
+  setCurrentLanguage,
+  loadTranslations,
+  t
+} from "./i18n.js";
 import { initNavigation } from "./navigation.js";
 import { initDialogs } from "./dialogs.js";
 import { initCatalog } from "./catalog.js";
 import { initDegrees } from "./degrees.js";
-import { updateAdmissionsContent } from "./admissions.js";
+import { updateAdmissionsContent, refreshAdmissions } from "./admissions.js";
 
 /**
  * Tarjetas "Másteres / Grado / Ciclos formativos" de la sección Formación:
@@ -42,6 +51,54 @@ function initCategoryCards(catalog) {
   });
 }
 
+/* ---------------------------------------------------------
+   Idioma
+   --------------------------------------------------------- */
+
+const modules = { catalog: null, degrees: null };
+let spanishContent = {};
+
+/**
+ * Aplica un idioma sin recargar: textos marcados, catálogo, titulaciones,
+ * admisión y etiquetas. El español es el contenido por defecto; el inglés
+ * se superpone con data/content.en.json y data/programs.en.json.
+ */
+async function applyLanguage(lang) {
+  const translations = await loadTranslations(lang);
+
+  setCurrentLanguage(lang);
+  setCategoryLabels(t);
+  setProgramTranslations(translations?.programs ?? null);
+
+  const content = mergeContent(spanishContent, translations?.content ?? null);
+
+  applyDataOverrides(content);
+  applyContent(content);
+
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+  });
+
+  modules.catalog?.refresh();
+  modules.degrees?.refresh();
+  refreshAdmissions();
+
+  document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+}
+
+function initLanguageSwitch() {
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const lang = button.dataset.lang;
+
+      if (!LANGUAGES.includes(lang) || button.getAttribute("aria-pressed") === "true") return;
+
+      rememberLanguage(lang);
+      await applyLanguage(lang);
+    });
+  });
+}
+
 async function init() {
   // El catálogo y los ajustes del panel se piden a la vez.
   const [programsResult, contentResult] = await Promise.allSettled([loadPrograms(), loadContent()]);
@@ -51,19 +108,19 @@ async function init() {
     console.error(programsResult.reason);
   }
 
-  const content = contentResult.status === "fulfilled" ? contentResult.value : {};
-
-  applyDataOverrides(content);
-  applyContent(content);
-  revealPage();
+  spanishContent = contentResult.status === "fulfilled" ? contentResult.value : {};
 
   const catalog = initCatalog();
 
+  modules.catalog = catalog;
   initCategoryCards(catalog);
-  updateAdmissionsContent("master");
-  initDegrees();
+  modules.degrees = initDegrees();
   initDialogs();
   initNavigation();
+  initLanguageSwitch();
+
+  await applyLanguage(detectLanguage());
+  revealPage();
 }
 
 init();

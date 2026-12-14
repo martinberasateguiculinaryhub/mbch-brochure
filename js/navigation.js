@@ -3,6 +3,8 @@
    Navegación: menú móvil y enlace activo según la sección visible
    ========================================================= */
 
+import { t } from "./i18n.js";
+
 let navLinks = [];
 
 /* ---------------------------------------------------------
@@ -16,10 +18,17 @@ function setMenuOpen(isOpen) {
   if (!menuButton || !mainNav) return;
 
   menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+  menuButton.setAttribute("aria-label", isOpen ? t("menu.close") : t("menu.open"));
   mainNav.classList.toggle("is-open", isOpen);
   document.body.classList.toggle("menu-open", isOpen);
 }
+
+// Al cambiar de idioma se actualiza la etiqueta del botón según esté abierto o no.
+document.addEventListener("langchange", () => {
+  const menuButton = document.querySelector("#menu-button");
+
+  if (menuButton) setMenuOpen(menuButton.getAttribute("aria-expanded") === "true");
+});
 
 function initMobileMenu() {
   const menuButton = document.querySelector("#menu-button");

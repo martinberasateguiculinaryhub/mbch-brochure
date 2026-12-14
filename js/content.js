@@ -19,6 +19,11 @@
 
    Si el archivo no existe o falla, la web se muestra con el
    contenido por defecto.
+
+   Idiomas: en inglés se aplican encima las claves de data/content.en.json
+   (mismas claves, más «attrs» para aria-label, alt, placeholder y title,
+   indexados por el texto español). Cambiar de idioma restaura primero el
+   original y vuelve a aplicar, sin recargar la página.
    ========================================================= */
 
 import { sanitizeToFragment, htmlToPlainText } from "./sanitize.js";
@@ -52,7 +57,43 @@ export function isSafeImagePath(value) {
   return isSafeExternalUrl(path) || /^(\.\/|\/)?[\w./%-]+$/.test(path);
 }
 
+/* Valores originales de lo que se ha modificado (para poder volver al español). */
+const originals = new Map();
+
+function record(element) {
+  if (!originals.has(element)) originals.set(element, { attrs: {} });
+
+  return originals.get(element);
+}
+
+function setAttr(element, name, value) {
+  const saved = record(element);
+
+  if (!(name in saved.attrs)) saved.attrs[name] = element.getAttribute(name);
+
+  element.setAttribute(name, value);
+}
+
+function restoreAll() {
+  originals.forEach((saved, element) => {
+    if ("html" in saved) element.innerHTML = saved.html;
+
+    Object.entries(saved.attrs).forEach(([name, value]) => {
+      if (value === null) element.removeAttribute(name);
+      else element.setAttribute(name, value);
+    });
+  });
+
+  originals.clear();
+
+  ["hero", "careers"].forEach((name) => document.documentElement.style.removeProperty(`--cms-${name}-image`));
+}
+
 function setText(element, html) {
+  const saved = record(element);
+
+  if (!("html" in saved)) saved.html = element.innerHTML;
+
   if (PLAIN_TEXT_TAGS.has(element.tagName)) {
     element.textContent = htmlToPlainText(html);
     return;
@@ -74,11 +115,11 @@ function applyImage(element, value) {
   if (!value || typeof value !== "object") return;
 
   if (isSafeImagePath(value.src)) {
-    element.removeAttribute("srcset");
-    element.setAttribute("src", value.src);
+    if (element.hasAttribute("srcset")) setAttr(element, "srcset", "");
+    setAttr(element, "src", value.src);
   }
 
-  if (typeof value.alt === "string") element.setAttribute("alt", value.alt);
+  if (typeof value.alt === "string") setAttr(element, "alt", value.alt);
 }
 
 function applyBackground(name, path) {
@@ -89,7 +130,40 @@ function applyBackground(name, path) {
   document.documentElement.style.setProperty(`--cms-${name}-image`, `url("${url}")`);
 }
 
+/** Une los ajustes del panel (español) con la traducción: la traducción manda donde existe. */
+export function mergeContent(base = {}, overlay = null) {
+  if (!overlay) return base;
+
+  const merge = (key) => ({ ...(base[key] ?? {}), ...(overlay[key] ?? {}) });
+
+  return {
+    ...base,
+    fields: merge("fields"),
+    backgrounds: merge("backgrounds"),
+    degrees: merge("degrees"),
+    admissions: merge("admissions"),
+    attrs: overlay.attrs ?? {}
+  };
+}
+
+const TRANSLATABLE_ATTRIBUTES = ["aria-label", "alt", "placeholder", "title"];
+
+function applyAttributes(attrs) {
+  if (!attrs || typeof attrs !== "object") return;
+
+  TRANSLATABLE_ATTRIBUTES.forEach((name) => {
+    document.querySelectorAll(`[${name}]`).forEach((element) => {
+      const translated = attrs[element.getAttribute(name)];
+
+      if (typeof translated === "string") setAttr(element, name, translated);
+    });
+  });
+}
+
 export function applyContent(content = {}) {
+  restoreAll();
+  applyAttributes(content.attrs);
+
   const fields = content.fields && typeof content.fields === "object" ? content.fields : {};
 
   document.querySelectorAll("[data-cms]").forEach((element) => {
@@ -105,19 +179,19 @@ export function applyContent(content = {}) {
   document.querySelectorAll("[data-cms-href]").forEach((element) => {
     const value = fields[element.dataset.cmsHref];
 
-    if (isSafeExternalUrl(value)) element.setAttribute("href", value);
+    if (isSafeExternalUrl(value)) setAttr(element, "href", value);
   });
 
   document.querySelectorAll("[data-cms-src]").forEach((element) => {
     const value = fields[element.dataset.cmsSrc];
 
-    if (isSafeExternalUrl(value) && value.startsWith("https://")) element.setAttribute("src", value);
+    if (isSafeExternalUrl(value) && value.startsWith("https://")) setAttr(element, "src", value);
   });
 
   document.querySelectorAll("[data-cms-content]").forEach((element) => {
     const value = fields[element.dataset.cmsContent];
 
-    if (typeof value === "string") element.setAttribute("content", value);
+    if (typeof value === "string") setAttr(element, "content", value);
   });
 
   if (content.backgrounds && typeof content.backgrounds === "object") {

@@ -6,6 +6,7 @@
 import { categories, getProgram, filterPrograms } from "./data.js";
 import { escapeHTML, isSafeExternalUrl, renderList } from "./utils.js";
 import { openDialog } from "./dialogs.js";
+import { t } from "./i18n.js";
 
 const state = {
   category: "all",
@@ -17,24 +18,24 @@ const state = {
    --------------------------------------------------------- */
 
 function getCategoryLabel(categoryId) {
-  return categories.find((item) => item.id === categoryId)?.label ?? "Programa";
+  return categories.find((item) => item.id === categoryId)?.label ?? t("category.fallback");
 }
 
 function getModalityLabel(program) {
   if (!Array.isArray(program.modality)) {
-    return program.modality || "Consultar modalidad";
+    return program.modality || t("modality.ask");
   }
 
   return program.modality.length
     ? program.modality.join(" · ")
-    : "Consultar modalidad";
+    : t("modality.ask");
 }
 
 function getImageMarkup(program) {
   if (!program.image) {
     return `
       <div class="program-card-image-placeholder">
-        <span>Martín Berasategui<br>Culinary Hub</span>
+        <span>${t("card.logo")}</span>
       </div>
     `;
   }
@@ -57,7 +58,7 @@ function createCtaLink(program) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      ${escapeHTML(program.ctaLabel || "Solicitar información")}
+      ${escapeHTML(program.ctaLabel || t("cta.default"))}
       <span aria-hidden="true">↗</span>
     </a>
   `;
@@ -84,11 +85,11 @@ function getPdfLinks(program) {
 /** Botón de descarga de PDF (uno por modalidad cuando hay varias). */
 function createPdfLink(program, pdf) {
   const text = pdf.label
-    ? `Ficha completa · ${pdf.label}`
-    : "Abrir ficha completa";
+    ? t("pdf.label", { label: pdf.label })
+    : t("pdf.open");
   const ariaLabel = pdf.label
-    ? `Abrir ficha completa de ${program.title}, modalidad ${pdf.label}, en PDF`
-    : `Abrir ficha completa de ${program.title} en PDF`;
+    ? t("pdf.aria.label", { title: program.title, label: pdf.label })
+    : t("pdf.aria", { title: program.title });
 
   return `
     <a
@@ -123,7 +124,7 @@ function createProgramCard(program) {
         class="program-card-button"
         type="button"
         data-open-program="${escapeHTML(program.id)}"
-        aria-label="Ver detalles de ${title}"
+        aria-label="${escapeHTML(t("card.aria", { title: program.title }))}"
       >
         <div class="program-card-image">
           ${getImageMarkup(program)}
@@ -137,7 +138,7 @@ function createProgramCard(program) {
           <span class="program-card-footer">
             <span class="program-card-modality">${modality}</span>
             <span class="program-card-link">
-              Descubrir <span aria-hidden="true">↗</span>
+              ${t("card.discover")} <span aria-hidden="true">↗</span>
             </span>
           </span>
         </div>
@@ -197,60 +198,60 @@ function createProgramDetail(program) {
 
       <div class="program-detail-meta">
         <div class="program-detail-meta-item">
-          <span class="program-detail-meta-label">Fecha de Inicio</span>
-          <strong>${escapeHTML(program.fecha || "Por definir")}</strong>
+          <span class="program-detail-meta-label">${t("detail.start")}</span>
+          <strong>${escapeHTML(program.fecha || t("detail.tbd"))}</strong>
         </div>
 
         <div class="program-detail-meta-item">
-          <span class="program-detail-meta-label">Duración</span>
-          <strong>${escapeHTML(program.duration || "Por definir")}</strong>
+          <span class="program-detail-meta-label">${t("detail.duration")}</span>
+          <strong>${escapeHTML(program.duration || t("detail.tbd"))}</strong>
         </div>
 
         <div class="program-detail-meta-item">
-          <span class="program-detail-meta-label">Modalidad</span>
+          <span class="program-detail-meta-label">${t("detail.modality")}</span>
           <strong>${escapeHTML(getModalityLabel(program))}</strong>
         </div>
 
         <div class="program-detail-meta-item">
-          <span class="program-detail-meta-label">Área de conocimiento</span>
-          <strong>${escapeHTML(program.area || "Por definir")}</strong>
+          <span class="program-detail-meta-label">${t("detail.area")}</span>
+          <strong>${escapeHTML(program.area || t("detail.tbd"))}</strong>
         </div>
       </div>
 
       ${highlights ? `
         <section class="program-detail-section">
-          <p class="program-detail-eyebrow">01 / Formación</p>
-          <h3>¿Qué aprenderás?</h3>
+          <p class="program-detail-eyebrow">${t("detail.learn.eyebrow")}</p>
+          <h3>${t("detail.learn")}</h3>
           ${highlights}
         </section>
       ` : ""}
 
       ${careerPaths ? `
         <section class="program-detail-section">
-          <p class="program-detail-eyebrow">02 / Desarrollo profesional</p>
-          <h3>Salidas profesionales</h3>
+          <p class="program-detail-eyebrow">${t("detail.careers.eyebrow")}</p>
+          <h3>${t("detail.careers")}</h3>
           ${careerPaths}
         </section>
       ` : ""}
 
       ${program.requirements ? `
         <section class="program-detail-section">
-          <p class="program-detail-eyebrow">03 / Admisión</p>
-          <h3>Requisitos de acceso</h3>
+          <p class="program-detail-eyebrow">${t("detail.requirements.eyebrow")}</p>
+          <h3>${t("detail.requirements")}</h3>
           <p>${escapeHTML(program.requirements)}</p>
         </section>
       ` : ""}
 
       ${isSafeExternalUrl(program.video) ? `
         <section class="program-detail-section">
-          <p class="program-detail-eyebrow">Descubre el programa</p>
+          <p class="program-detail-eyebrow">${t("detail.video.eyebrow")}</p>
           <a
             class="text-link"
             href="${escapeHTML(program.video)}"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver vídeo <span aria-hidden="true">↗</span>
+            ${t("detail.video")} <span aria-hidden="true">↗</span>
           </a>
         </section>
       ` : ""}
@@ -264,8 +265,8 @@ function createProgramDetail(program) {
       ${hasCta ? `
         <footer class="program-detail-cta">
           <div class="program-detail-cta-copy">
-            <p>Da el siguiente paso</p>
-            <span>Descubre más sobre este programa.</span>
+            <p>${t("detail.next")}</p>
+            <span>${t("detail.next.text")}</span>
           </div>
 
           ${createCtaLink(program)}
@@ -304,7 +305,7 @@ export function initCatalog() {
 
     programGrid.setAttribute(
       "aria-label",
-      `${filteredPrograms.length} programas encontrados`
+      t("grid.count", { count: filteredPrograms.length })
     );
   }
 
@@ -377,5 +378,5 @@ export function initCatalog() {
   updateFilterButtons();
   renderPrograms();
 
-  return { setCategory };
+  return { setCategory, refresh: renderPrograms };
 }

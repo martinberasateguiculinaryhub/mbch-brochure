@@ -8,6 +8,7 @@
 
 import { degreesContent } from "./data.js";
 import { escapeHTML } from "./utils.js";
+import { t } from "./i18n.js";
 
 function createDiplomaCard(diploma) {
   return `
@@ -21,7 +22,7 @@ function createDiplomaCard(diploma) {
           data-full-alt="${escapeHTML(diploma.alt)}"
           role="button"
           tabindex="0"
-          aria-label="Ampliar diploma"
+          aria-label="${escapeHTML(t("diploma.zoom"))}"
         >
       </div>
 
@@ -43,7 +44,7 @@ export function initDegrees() {
   const lightboxImage = document.querySelector("#diploma-lightbox-image");
   const lightboxClose = lightbox?.querySelector(".diploma-lightbox-close");
 
-  if (!categorySelect || !previewGrid) return;
+  if (!categorySelect || !previewGrid) return { refresh() {} };
 
   /* ---- Diplomas ---- */
 
@@ -63,9 +64,12 @@ export function initDegrees() {
 
   renderDegreesContent(categorySelect.value);
 
+  // Al cambiar de idioma se vuelven a pintar los diplomas de la categoría elegida.
+  const api = { refresh: () => renderDegreesContent(categorySelect.value) };
+
   /* ---- Lightbox ---- */
 
-  if (!lightbox || !lightboxImage) return;
+  if (!lightbox || !lightboxImage) return api;
 
   function openDiploma(image) {
     lightboxImage.src = image.dataset.fullImage || image.src;
@@ -114,4 +118,6 @@ export function initDegrees() {
       closeDiploma();
     }
   });
+
+  return api;
 }

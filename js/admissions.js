@@ -49,7 +49,15 @@ function createColumns(groups = []) {
   return `<div class="fp-access-grid">${columns}</div>`;
 }
 
+let currentCategory = "master";
+
+/** Vuelve a pintar la categoría visible (al cambiar de idioma). */
+export function refreshAdmissions() {
+  updateAdmissionsContent(currentCategory);
+}
+
 export function updateAdmissionsContent(category) {
+  currentCategory = category;
   const stepsContainer = document.querySelector("#admissions-steps-content");
   const accessContainer = document.querySelector("#admissions-access-content");
   const documentsContainer = document.querySelector("#admissions-documents-content");
