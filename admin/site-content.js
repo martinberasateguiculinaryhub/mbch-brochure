@@ -258,6 +258,30 @@ function setBackground(id, src) {
 }
 
 /* ---------------------------------------------------------
+   Lectura para otros módulos (pestaña «Inglés»)
+   --------------------------------------------------------- */
+
+export const sectionTitle = (id) => SECTION_TITLES[id] ?? id;
+
+/** Secciones con texto, en el orden de la web. */
+export function textSectionIds() {
+  const used = new Set(model.fields.filter((field) => field.type === "text" || field.type === "plain").map((field) => field.section));
+
+  return [...SECTION_ORDER.filter((id) => used.has(id)), ...[...used].filter((id) => !SECTION_ORDER.includes(id))];
+}
+
+/** Campos de texto con su valor español vigente (el publicado, con los cambios del panel). */
+export function textFields() {
+  return model.fields
+    .filter((field) => field.type === "text" || field.type === "plain")
+    .map((field) => ({ key: field.key, label: field.label, block: field.block, section: field.section, type: field.type, es: getValue(field) }));
+}
+
+export const spanishDegrees = (category) => getDegrees(category);
+export const spanishAdmissions = (category) => getAdmissions(category);
+export const CATEGORY_NAMES = DEGREE_CATEGORIES;
+
+/* ---------------------------------------------------------
    Validación
    --------------------------------------------------------- */
 

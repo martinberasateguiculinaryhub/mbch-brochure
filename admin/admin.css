@@ -841,3 +841,31 @@ textarea:focus {
     margin-left: 0;
   }
 }
+
+/* ---------- Pestaña «Inglés» ---------- */
+.en-ref {
+  margin: 0 0 6px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--border, #d4d4d4);
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.site-field.is-untranslated .en-ref {
+  border-left-color: #d9a400;
+}
+
+.nav-group {
+  margin: 14px 12px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  list-style: none;
+}

@@ -21,6 +21,7 @@ import {
 } from "./schema.js";
 import * as github from "./github.js";
 import * as site from "./site-content.js";
+import * as english from "./english.js";
 
 const DATA_PATH = "data/programs.json";
 const IMAGE_DIR = "assets/images/programs";
@@ -78,8 +79,12 @@ const els = {
   btnGithub: $("#btn-github"),
   tabPrograms: $("#tab-programs"),
   tabSite: $("#tab-site"),
+  tabEn: $("#tab-en"),
   viewPrograms: $("#view-programs"),
   viewSite: $("#view-site"),
+  viewEn: $("#view-en"),
+  enNav: $("#en-nav"),
+  enEditor: $("#en-editor"),
   siteNav: $("#site-nav"),
   siteEditor: $("#site-editor"),
   toast: $("#toast")
@@ -212,7 +217,8 @@ async function loadSiteContent({ discover = false } = {}) {
   site.setPublished(raw, { sha });
 }
 
-const anyDirty = () => isDirty() || site.isDirty();
+const anyDirty = () => isDirty() || site.isDirty() || (englishReady && english.isDirty());
+let englishReady = false;
 
 /* ---------------------------------------------------------
    Borrador automático (localStorage)
@@ -238,6 +244,7 @@ function scheduleDraftSave() {
     }
 
     site.saveDraft();
+    if (englishReady) english.saveDraft();
   }, 400);
 }
 
@@ -278,7 +285,7 @@ function bannerRow(text, { onRestore, onDiscard }) {
 const formatWhen = (iso) =>
   new Date(iso).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
 
-function showDraftBanners({ programsDraft, contentDraft }) {
+function showDraftBanners({ programsDraft, contentDraft, englishDraft }) {
   const rows = [];
 
   if (programsDraft) {
@@ -301,6 +308,16 @@ function showDraftBanners({ programsDraft, contentDraft }) {
       {
         onRestore: () => { site.restoreDraft(contentDraft); renderStatus(); },
         onDiscard: () => site.clearDraft()
+      }
+    ));
+  }
+
+  if (englishDraft) {
+    rows.push(bannerRow(
+      `Hay un borrador de traducciones al inglés sin publicar en este navegador (${formatWhen(englishDraft.savedAt)}).`,
+      {
+        onRestore: () => { english.restoreDraft(englishDraft); renderStatus(); },
+        onDiscard: () => english.clearDraft()
       }
     ));
   }
@@ -403,9 +420,10 @@ function moveProgram(program, neighbour) {
 function renderStatus() {
   const diff = diffPrograms(parseBaseline(), state.programs);
   const siteChanges = site.changeSummary();
+  const enChanges = englishReady ? english.changeSummary() : { entries: [], total: 0 };
   const allIssues = state.programs.flatMap((program) => validateProgram(program, state.programs));
   const errors = allIssues.filter((issue) => issue.level === "error").length + site.validate().length;
-  const total = diff.total + siteChanges.total;
+  const total = diff.total + siteChanges.total + enChanges.total;
 
   let stateName = "clean";
   let text = `Sin cambios · ${state.source}`;
@@ -885,7 +903,7 @@ async function testGithub() {
 const publishDialog = $("#publish-dialog");
 const publishFeedback = $("#publish-feedback");
 
-function renderDiffSummary(diff, siteChanges) {
+function renderDiffSummary(diff, siteChanges, enChanges = { total: 0, entries: [] }) {
   const section = (title, items) =>
     items.length
       ? [
@@ -903,6 +921,13 @@ function renderDiffSummary(diff, siteChanges) {
       ? [
         el("h3", {}, `Textos y bloques (${siteChanges.total})`),
         el("ul", {}, ...siteChanges.entries.map((entry) =>
+          el("li", {}, `${entry.title}: ${entry.total} cambio${entry.total === 1 ? "" : "s"}`)))
+      ]
+      : []),
+    ...(enChanges.total
+      ? [
+        el("h3", {}, `Traducciones al inglés (${enChanges.total})`),
+        el("ul", {}, ...enChanges.entries.map((entry) =>
           el("li", {}, `${entry.title}: ${entry.total} cambio${entry.total === 1 ? "" : "s"}`)))
       ]
       : [])
@@ -941,6 +966,7 @@ function startPublish() {
   const config = github.getConfig();
   const diff = diffPrograms(parseBaseline(), state.programs);
   const siteChanges = site.changeSummary();
+  const enChanges = englishReady ? english.changeSummary() : { entries: [], total: 0 };
   const files = [];
   const parts = [];
 
@@ -959,7 +985,12 @@ function startPublish() {
     parts.push(`textos y bloques (${siteChanges.total} cambio${siteChanges.total === 1 ? "" : "s"})`);
   }
 
-  renderDiffSummary(diff, siteChanges);
+  if (enChanges.total > 0) {
+    files.push(...english.pendingFiles().map((file) => file.path));
+    parts.push(`traducciones al inglés (${enChanges.total} cambio${enChanges.total === 1 ? "" : "s"})`);
+  }
+
+  renderDiffSummary(diff, siteChanges, enChanges);
   $("#publish-message").value = `CMS: actualiza ${parts.join(" y ")}`;
   $("#publish-target").textContent = `Se escribirá en ${config.owner}/${config.repo} · ${config.branch} · ${files.join(" y ")}`;
   setFeedback(publishFeedback, "");
@@ -1057,6 +1088,30 @@ async function publish() {
       site.render();
     }
 
+    if (englishReady) {
+      for (const file of english.pendingFiles()) {
+        const sha = await pushFile(config, {
+          path: file.path,
+          text: file.text,
+          baseSha: file.baseSha,
+          unchangedRemotely: file.unchangedRemotely,
+          message
+        });
+
+        if (sha === null) {
+          setFeedback(publishFeedback, `Publicación de ${file.path} cancelada.`);
+          confirmButton.disabled = false;
+          renderAll();
+          return;
+        }
+
+        english.setPublished(file.key, sha);
+      }
+
+      english.clearDraft();
+      english.render();
+    }
+
     publishDialog.close();
     renderAll();
     toast("Publicado. GitHub Pages tardará alrededor de un minuto en mostrarlo en la web.", "info", 9000);
@@ -1072,15 +1127,16 @@ async function publish() {
    --------------------------------------------------------- */
 
 function showTab(name) {
-  const isSite = name === "site";
+  const views = { programs: els.viewPrograms, site: els.viewSite, en: els.viewEn };
+  const tabs = { programs: els.tabPrograms, site: els.tabSite, en: els.tabEn };
 
-  els.viewPrograms.hidden = isSite;
-  els.viewSite.hidden = !isSite;
-
-  for (const [tab, active] of [[els.tabPrograms, !isSite], [els.tabSite, isSite]]) {
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
+  for (const key of Object.keys(views)) {
+    views[key].hidden = key !== name;
+    tabs[key].classList.toggle("is-active", key === name);
+    tabs[key].setAttribute("aria-selected", String(key === name));
   }
+
+  if (name === "en" && englishReady) english.render();
 }
 
 function touchSite() {
@@ -1160,6 +1216,7 @@ function bindEvents() {
   els.btnPublish.addEventListener("click", startPublish);
   els.tabPrograms.addEventListener("click", () => showTab("programs"));
   els.tabSite.addEventListener("click", () => showTab("site"));
+  els.tabEn.addEventListener("click", () => showTab("en"));
   els.btnGithub.addEventListener("click", () => openGithubDialog());
 
   // Diálogo de GitHub
@@ -1256,6 +1313,24 @@ async function start() {
     toast(`«Textos y bloques» no está disponible: ${error.message}`, "error", 9000);
   }
 
+  if (!els.tabSite.disabled) {
+    try {
+      await english.load({ github, siteBase: SITE_BASE });
+      english.mount({
+        nav: els.enNav,
+        editor: els.enEditor,
+        onChange: touchSite,
+        getPrograms: () => state.programs
+      });
+      english.markPublished();
+      englishReady = true;
+    } catch (error) {
+      toast(`«Inglés» no está disponible: ${error.message}`, "error", 9000);
+    }
+  }
+
+  if (!englishReady) els.tabEn.disabled = true;
+
   renderAll();
 
   const draft = readDraft();
@@ -1264,7 +1339,9 @@ async function start() {
 
   if (!programsDraft) localStorage.removeItem(DRAFT_KEY);
 
-  showDraftBanners({ programsDraft, contentDraft });
+  const englishDraft = englishReady ? english.readDraft() : null;
+
+  showDraftBanners({ programsDraft, contentDraft, englishDraft });
 }
 
 start();
