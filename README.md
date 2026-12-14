@@ -112,3 +112,10 @@ Lo que falte en inglés se muestra en español. Las cadenas fijas de la interfaz
 **Cambios en el panel.** Los ajustes de `data/content.json` (español) se aplican también en inglés cuando ese texto no tiene traducción en `content.en.json`; si la tiene, manda la traducción. El panel todavía edita solo el español: los textos en inglés se editan en los dos JSON de arriba.
 
 **Añadir un idioma.** Crea sus dos JSON, añade el código en `LANGUAGES`, `FILES` y `UI` de `js/i18n.js` y un botón con `data-lang` en el header.
+
+### Pestaña «Inglés» del panel
+
+En `/admin/` la pestaña **Inglés · EN** edita las traducciones (`data/content.en.json` y
+`data/programs.en.json`). Cada campo muestra el texto en español como referencia; un campo
+vacío hace que la web muestre el español. Las imágenes, URLs y PDFs no se traducen: se copian
+del español al guardar. Se publica junto con el resto de cambios con «Publicar cambios».
