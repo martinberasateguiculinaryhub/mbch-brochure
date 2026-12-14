@@ -4,7 +4,7 @@
 <head>
 
   <meta charset="UTF-8">
-  <script>document.documentElement.classList.add("cms-pending");setTimeout(function(){document.documentElement.classList.remove("cms-pending")},2500)</script>
+  <script>try{var l=localStorage.getItem("mbch-lang")||(navigator.language||"");document.documentElement.lang=/^en/i.test(l)?"en":"es"}catch(e){}document.documentElement.classList.add("cms-pending");setTimeout(function(){document.documentElement.classList.remove("cms-pending")},2500)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
   <meta data-cms-content="meta.description" name="description"
@@ -49,6 +49,11 @@
       <a data-cms="nav.06" data-cms-label="Enlace del menú" href="#admissions" class="nav-link">Admisión</a>
     </nav>
 
+
+    <div class="lang-switch" role="group" aria-label="Idioma">
+      <button class="lang-button" type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+      <button class="lang-button" type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
 
     <button class="menu-button" id="menu-button" type="button" aria-label="Abrir menú" aria-controls="main-nav"
       aria-expanded="false">

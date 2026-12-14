@@ -8,6 +8,8 @@ Brochure interactivo de **Martín Berasategui Culinary Hub**. Sitio estático (H
 index.html          Estructura y contenido editorial de la página
 data/
   programs.json     Catálogo de programas (lo edita el panel admin/; también se puede editar a mano)
+  content.en.json   Traducción al inglés: textos (mismas claves data-cms), atributos de accesibilidad, titulaciones y admisión
+  programs.en.json  Traducción al inglés del catálogo, por id de programa
   content.json      Ajustes de textos, imágenes, enlaces, fondos, diplomas y admisión (lo escribe el panel; solo guarda lo que cambia)
 admin/
   index.html        Gestor de contenidos (CMS) → https://TU-USUARIO.github.io/TU-REPO/admin/
@@ -19,6 +21,7 @@ css/
 js/
   app.js            Punto de entrada: arranca cada módulo
   data.js           Contenido por defecto: categorías, titulaciones, admisión + carga de data/programs.json
+  i18n.js           Idioma (ES/EN), cadenas de la interfaz que genera JavaScript y carga de las traducciones
   content.js        Aplica data/content.json (textos, imágenes, enlaces, fondos) al cargar la página
   sanitize.js       Saneado del HTML de los textos (solo strong, em y br)
   utils.js          escapeHTML, validación de URLs, renderList
@@ -91,3 +94,21 @@ La pestaña **Textos y bloques** del panel edita todos los textos, imágenes y e
 **Añadir un texto nuevo editable.** Añade `data-cms="seccion.NN" data-cms-label="Etiqueta"` al elemento (solo texto, con `strong`/`em`/`br` como mucho, más una flecha `<span aria-hidden="true">` opcional al final). Aparece solo en el panel. Para agrupar campos, marca el contenedor con `data-cms-block="Nombre"`.
 
 **Anti-parpadeo.** Un script mínimo en `<head>` oculta los textos marcados hasta que se aplican los ajustes (máximo 2,5 s).
+
+
+## Idiomas (ES / EN)
+
+El selector **ES | EN** del header cambia toda la web al instante, sin recargar. El idioma elegido se guarda en el navegador (`mbch-lang`); la primera vez se usa el del navegador (inglés si empieza por «en», español en cualquier otro caso).
+
+**Cómo funciona.** El español (index.html, data.js, programs.json) es el contenido por defecto y no se toca. El inglés se superpone con dos archivos:
+
+- `data/content.en.json`: `fields` (mismas claves `data-cms` que el panel), `attrs` (aria-label, alt, placeholder y title, indexados por su texto en español), `degrees` y `admissions` (por categoría).
+- `data/programs.en.json`: por id de programa, los campos traducidos (título, área, fecha, duración, modalidad, resumen, listas, requisitos y etiquetas de los PDFs).
+
+Lo que falte en inglés se muestra en español. Las cadenas fijas de la interfaz que genera JavaScript («Descubrir», «¿Qué aprenderás?», etc.) están en `js/i18n.js`.
+
+**Los PDFs de los programas no se traducen** (siguen siendo los mismos archivos en español); solo cambia la etiqueta del botón.
+
+**Cambios en el panel.** Los ajustes de `data/content.json` (español) se aplican también en inglés cuando ese texto no tiene traducción en `content.en.json`; si la tiene, manda la traducción. El panel todavía edita solo el español: los textos en inglés se editan en los dos JSON de arriba.
+
+**Añadir un idioma.** Crea sus dos JSON, añade el código en `LANGUAGES`, `FILES` y `UI` de `js/i18n.js` y un botón con `data-lang` en el header.
