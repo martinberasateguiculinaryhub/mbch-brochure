@@ -83,7 +83,7 @@
   "75035_P_MFP": {
     "title": "Sommellerie, Professional Sommelier and Beverage Culture",
     "area": "Wine, sommellerie and beverages",
-    "fecha": "October 2026",
+    "fecha": "October 2027",
     "duration": "Ask us",
     "modality": [
       "On-campus"
@@ -107,9 +107,9 @@
     ]
   },
   "71035_O_MFP": {
-    "title": "Sustainable Culinary Product and Creativity",
+    "title": "Creative Gastronomy: Product, Territory and Sustainable Management",
     "area": "Product, innovation and sustainability",
-    "fecha": "October 2026",
+    "fecha": "June 2027",
     "duration": "Ask us",
     "modality": [
       "Online"
@@ -169,9 +169,9 @@
     "requirements": "Aimed at bakers, workshop professionals, cooks, pastry chefs, culinary entrepreneurs and graduates in cooking, bakery, pastry or gastronomy who wish to specialize in artisan baking and bakehouse management. Academic route: university Bachelor's, Licentiate, Engineering degree or equivalent. Professional route: demonstrable experience in the sector, preferably a minimum of 2 years. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must hold a university Bachelor's degree and meet the academic, documentary, financial and administrative requirements. Those without such a degree may obtain a Higher Diploma if they pass the master's assessments."
   },
   "71085_O_MFP": {
-    "title": "Nutrition, Gastronomy and Healthy Menu Design",
+    "title": "Nutrition and Healthy Menu Design",
     "area": "Nutrition, health and gastronomy",
-    "fecha": "October 2026",
+    "fecha": "June 2027",
     "duration": "Ask us",
     "modality": [
       "Online"
@@ -196,7 +196,7 @@
   "75065_P_MFP": {
     "title": "Wine Business and Winery Management",
     "area": "Wine business and winery management",
-    "fecha": "October 2026",
+    "fecha": "April 2027",
     "duration": "10 months",
     "modality": [
       "On-campus | Online"
@@ -233,7 +233,7 @@
   "71006_O_MFP": {
     "title": "Culinary Marketing",
     "area": "Culinary marketing and communication",
-    "fecha": "October 2026",
+    "fecha": "June 2027",
     "duration": "Ask us",
     "modality": [
       "Online"
@@ -259,7 +259,7 @@
   "71095_O_MFP": {
     "title": "Design of Culinary Spaces and Environments",
     "area": "Space design and culinary experience",
-    "fecha": "October 2026",
+    "fecha": "April 2027",
     "duration": "Ask us",
     "modality": [
       "Online"
@@ -285,7 +285,7 @@
   "71075_O_MFP": {
     "title": "Restaurant Management and Operations",
     "area": "Culinary business management and leadership",
-    "fecha": "October 2026",
+    "fecha": "April 2027",
     "duration": "Ask us",
     "modality": [
       "Online"
@@ -336,7 +336,17 @@
       "Culinary R&D manager.",
       "Culinary operations manager."
     ],
-    "requirements": "University Bachelor's, Licentiate, Engineering degree or equivalent. Demonstrable experience in the culinary sector of at least 2 years is recommended. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona, you must meet the established academic and administrative requirements. Those who do not hold the required university degree may obtain a Higher Diploma after completing the program."
+    "requirements": "University Bachelor's, Licentiate, Engineering degree or equivalent. Demonstrable experience in the culinary sector of at least 2 years is recommended. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona, you must meet the established academic and administrative requirements. Those who do not hold the required university degree may obtain a Higher Diploma after completing the program.",
+    "pdfs": [
+      {
+        "label": "",
+        "url": "./documents/MÁSTER_DIRECCIÓN_EN ALTA COCINA_AAFF v2.pdf"
+      },
+      {
+        "label": "English",
+        "url": "./documents/haute-cuisine-and-management-baja.pdf"
+      }
+    ]
   },
   "2709_GU_DGG": {
     "title": "Culinary Management and Leadership",
@@ -380,7 +390,7 @@
   "2709_TGS_DIRECCION_COCINA": {
     "title": "Higher Vocational Degree in Kitchen Management",
     "area": "Culinary Management and Leadership",
-    "fecha": "",
+    "fecha": "September 2027",
     "duration": "2 academic years",
     "modality": [
       "On-campus"
@@ -419,7 +429,7 @@
   "77001_P_CFGM": {
     "title": "INTERMEDIATE VOCATIONAL DEGREE IN COOKING AND GASTRONOMY",
     "area": "Cooking and Gastronomy",
-    "fecha": "October 2026",
+    "fecha": "September 2027",
     "duration": "2 years",
     "modality": [
       "On-campus"
