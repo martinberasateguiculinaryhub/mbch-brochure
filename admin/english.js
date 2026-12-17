@@ -680,7 +680,20 @@ function programCards(id) {
     )]
     : [];
 
+  const visible = el("input", { type: "checkbox", checked: !english.hidden });
+
+  visible.addEventListener("change", () => edit((entry) => { entry.hidden = visible.checked ? null : true; }));
+
+  const visibility = el(
+    "fieldset",
+    { class: "card" },
+    el("legend", {}, "Visibilidad en inglés"),
+    el("label", { class: "check" }, visible, " Mostrar este programa en la versión en inglés"),
+    el("small", { class: "hint" }, "Si lo desmarcas, la web en inglés no muestra este programa (en español sigue apareciendo).")
+  );
+
   return [
+    visibility,
     el("fieldset", { class: "card" }, el("legend", {}, spanish.title || id), ...cards),
     ...pdfRows
   ];
