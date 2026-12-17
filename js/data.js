@@ -142,12 +142,20 @@ let basePrograms = [];
  */
 export function setProgramTranslations(translations = null) {
   programs = translations
-    ? basePrograms.map((program) =>
-        translations[program.id] ? { ...program, ...translations[program.id] } : program
-      )
+    ? basePrograms
+        .map((program) =>
+          translations[program.id] ? { ...program, ...translations[program.id] } : program
+        )
+        // Una traducción con hidden:true retira el programa de esa versión del idioma.
+        .filter((program) => !program.hidden)
     : basePrograms;
 
   return programs;
+}
+
+/** Categorías que tienen al menos un programa en el idioma actual. */
+export function getAvailableCategories() {
+  return new Set(programs.map((program) => program.category));
 }
 
 /** Cambia las etiquetas de categoría al idioma pedido (por claves de i18n). */

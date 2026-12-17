@@ -378,5 +378,5 @@ export function initCatalog() {
   updateFilterButtons();
   renderPrograms();
 
-  return { setCategory, refresh: renderPrograms };
+  return { setCategory, getCategory: () => state.category, refresh: renderPrograms };
 }

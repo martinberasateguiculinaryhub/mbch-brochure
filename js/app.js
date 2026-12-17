@@ -17,7 +17,7 @@
    └─ degrees.js     → popup de titulaciones y lightbox
    ========================================================= */
 
-import { categories, loadPrograms, applyDataOverrides, setProgramTranslations, setCategoryLabels } from "./data.js";
+import { categories, loadPrograms, applyDataOverrides, setProgramTranslations, setCategoryLabels, getAvailableCategories } from "./data.js";
 import { loadContent, applyContent, mergeContent, revealPage } from "./content.js";
 import {
   LANGUAGES,
@@ -59,6 +59,32 @@ const modules = { catalog: null, degrees: null };
 let spanishContent = {};
 
 /**
+ * Oculta las categorías sin programas en el idioma actual (filtros, tarjetas y
+ * selector de titulaciones) y reajusta lo que estuviera seleccionado.
+ */
+function syncCategoryAvailability() {
+  const available = getAvailableCategories();
+  const isAvailable = (category) => !category || category === "all" || available.has(category);
+
+  document.querySelectorAll("[data-filter], .category-card[data-category]").forEach((node) => {
+    node.hidden = !isAvailable(node.dataset.filter ?? node.dataset.category);
+  });
+
+  const select = document.querySelector("#degrees-category-select");
+
+  if (select) {
+    select.querySelectorAll("option").forEach((option) => {
+      option.hidden = !isAvailable(option.value);
+      option.disabled = !isAvailable(option.value);
+    });
+
+    if (!isAvailable(select.value)) select.value = [...available][0] ?? "master";
+  }
+
+  if (modules.catalog && !isAvailable(modules.catalog.getCategory())) modules.catalog.setCategory("all");
+}
+
+/**
  * Aplica un idioma sin recargar: textos marcados, catálogo, titulaciones,
  * admisión y etiquetas. El español es el contenido por defecto; el inglés
  * se superpone con data/content.en.json y data/programs.en.json.
@@ -78,6 +104,8 @@ async function applyLanguage(lang) {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
   });
+
+  syncCategoryAvailability();
 
   modules.catalog?.refresh();
   modules.degrees?.refresh();
