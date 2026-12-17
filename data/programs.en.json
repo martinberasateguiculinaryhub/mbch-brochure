@@ -31,7 +31,8 @@
       "R&D manager in pastry, chocolate or ice cream.",
       "Haute pâtisserie entrepreneur."
     ],
-    "requirements": "Aimed at pastry chefs, cooks, workshop professionals, station heads, culinary entrepreneurs and graduates in cooking, pastry or gastronomy. Entry requirements: academic route, with a university Bachelor's, Licentiate, Engineering degree or equivalent; or professional route, with a minimum of 2 years of demonstrable experience in the sector. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must hold a university Bachelor's or Licentiate degree and meet the academic, documentary, financial and administrative requirements. Those without such a degree may obtain a Higher Diploma if they pass the master's assessments."
+    "requirements": "Aimed at pastry chefs, cooks, workshop professionals, station heads, culinary entrepreneurs and graduates in cooking, pastry or gastronomy. Entry requirements: academic route, with a university Bachelor's, Licentiate, Engineering degree or equivalent; or professional route, with a minimum of 2 years of demonstrable experience in the sector. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must hold a university Bachelor's or Licentiate degree and meet the academic, documentary, financial and administrative requirements. Those without such a degree may obtain a Higher Diploma if they pass the master's assessments.",
+    "hidden": true
   },
   "2704_P_MFB": {
     "title": "Food & Beverage and Restaurant Brand Management",
@@ -78,7 +79,8 @@
         "label": "Online",
         "url": "./documents/2610_MM ON FOOD & BEVERAGE Y DIRECCIÓN DE MARCAS DE RESTAURACION.pdf"
       }
-    ]
+    ],
+    "hidden": true
   },
   "75035_P_MFP": {
     "title": "Sommellerie, Professional Sommelier and Beverage Culture",
@@ -104,7 +106,8 @@
       "Wine and beverage advisor.",
       "Beverage purchasing manager.",
       "Wine experience and event professional."
-    ]
+    ],
+    "hidden": true
   },
   "71035_O_MFP": {
     "title": "Creative Gastronomy: Product, Territory and Sustainable Management",
@@ -130,7 +133,8 @@
       "Product development manager.",
       "Food innovation and sustainability professional.",
       "Culinary project entrepreneur."
-    ]
+    ],
+    "hidden": true
   },
   "2704_P_MPA": {
     "title": "Artisan Bakery and Bakehouse Management",
@@ -166,7 +170,8 @@
       "Creator of artisan bread lines for restaurants, hospitality or retail.",
       "Bakery business manager."
     ],
-    "requirements": "Aimed at bakers, workshop professionals, cooks, pastry chefs, culinary entrepreneurs and graduates in cooking, bakery, pastry or gastronomy who wish to specialize in artisan baking and bakehouse management. Academic route: university Bachelor's, Licentiate, Engineering degree or equivalent. Professional route: demonstrable experience in the sector, preferably a minimum of 2 years. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must hold a university Bachelor's degree and meet the academic, documentary, financial and administrative requirements. Those without such a degree may obtain a Higher Diploma if they pass the master's assessments."
+    "requirements": "Aimed at bakers, workshop professionals, cooks, pastry chefs, culinary entrepreneurs and graduates in cooking, bakery, pastry or gastronomy who wish to specialize in artisan baking and bakehouse management. Academic route: university Bachelor's, Licentiate, Engineering degree or equivalent. Professional route: demonstrable experience in the sector, preferably a minimum of 2 years. To obtain the Lifelong Learning Master's degree from the Universitat de Barcelona (UB), you must hold a university Bachelor's degree and meet the academic, documentary, financial and administrative requirements. Those without such a degree may obtain a Higher Diploma if they pass the master's assessments.",
+    "hidden": true
   },
   "71085_O_MFP": {
     "title": "Nutrition and Healthy Menu Design",
@@ -191,7 +196,8 @@
       "Consultant in culinary offering development.",
       "Head of the culinary offering in collective catering.",
       "Food and gastronomy innovation professional."
-    ]
+    ],
+    "hidden": true
   },
   "75065_P_MFP": {
     "title": "Wine Business and Winery Management",
@@ -228,7 +234,8 @@
         "label": "Online",
         "url": "./documents/2610_MM ON  NEGOCIO DEL VINO.pdf"
       }
-    ]
+    ],
+    "hidden": true
   },
   "71006_O_MFP": {
     "title": "Culinary Marketing",
@@ -254,7 +261,8 @@
       "Digital marketing specialist for restaurants.",
       "Brand positioning and strategy consultant.",
       "Culinary project entrepreneur."
-    ]
+    ],
+    "hidden": true
   },
   "71095_O_MFP": {
     "title": "Design of Culinary Spaces and Environments",
@@ -280,7 +288,8 @@
       "Customer experience consultant.",
       "Branding professional applied to spaces.",
       "Restaurant project entrepreneur."
-    ]
+    ],
+    "hidden": true
   },
   "71075_O_MFP": {
     "title": "Restaurant Management and Operations",
@@ -306,7 +315,8 @@
       "Restaurant business consultant.",
       "Operations and business development manager.",
       "Restaurant project entrepreneur."
-    ]
+    ],
+    "hidden": true
   },
   "75047_P_MFP": {
     "title": "Haute Cuisine Management",
@@ -385,7 +395,8 @@
       "Culinary project director.",
       "Sustainability and digital transformation manager in culinary companies."
     ],
-    "requirements": "Baccalaureate with university entrance exam (PAU) passed, Higher Vocational Training program, transfer of academic record, university degrees or other access routes provided for by university regulations. Access routes for people over 25, 40 and 45 are also available, as well as different access options for students with foreign studies."
+    "requirements": "Baccalaureate with university entrance exam (PAU) passed, Higher Vocational Training program, transfer of academic record, university degrees or other access routes provided for by university regulations. Access routes for people over 25, 40 and 45 are also available, as well as different access options for students with foreign studies.",
+    "hidden": true
   },
   "2709_TGS_DIRECCION_COCINA": {
     "title": "Higher Vocational Degree in Kitchen Management",
@@ -424,7 +435,8 @@
       "Manager or owner of culinary establishments.",
       "Culinary business entrepreneur.",
       "Professional specialized in haute cuisine, product development and culinary innovation."
-    ]
+    ],
+    "hidden": true
   },
   "77001_P_CFGM": {
     "title": "INTERMEDIATE VOCATIONAL DEGREE IN COOKING AND GASTRONOMY",
@@ -461,6 +473,7 @@
       "Professional in food and beverage services.",
       "Entrepreneur of a culinary business.",
       "Manager or owner of a high-end food shop."
-    ]
+    ],
+    "hidden": true
   }
 }
