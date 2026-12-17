@@ -357,7 +357,16 @@
       "Presencial"
     ],
     "image": "./assets/images/programs/alta-cocina.png",
-    "pdf": "./documents/MÁSTER_DIRECCIÓN_EN ALTA COCINA_AAFF v2.pdf",
+    "pdfs": [
+      {
+        "label": "",
+        "url": "./documents/MÁSTER_DIRECCIÓN_EN ALTA COCINA_AAFF v2.pdf"
+      },
+      {
+        "label": "Inglés",
+        "url": "./documents/haute-cuisine-and-management-baja.pdf"
+      }
+    ],
     "summary": "Perfecciona tus habilidades en alta cocina y prepárate para liderar proyectos gastronómicos de excelencia. Combina técnicas culinarias avanzadas, creatividad, respeto por el producto y sostenibilidad con dirección de equipos, gestión operativa y rentabilidad, siguiendo la filosofía de Martín Berasategui.",
     "highlights": [
       "Dominio de técnicas culinarias avanzadas, precisión e innovación gastronómica.",
